@@ -19,10 +19,12 @@ fpmx-native macros:
 | Haskellish function annotators    | `f::`, `def::`
 | For tests                         | `assertm`, `gives_error_typeQ`
 
+This doc focuses only on fpmx-native macros.
+
 <!-- __________________________________________________________________________/ }}}1 -->
 <!-- Lambdas:           fm, f>, (l)mapm, (l)filterm ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
-# Lambdas
+# Lambdas macros
 
 `fm`, `f>`, `(l)mapm`, `(l)filterm` — macros for writing lambdas.
 
@@ -87,8 +89,8 @@ Macros in this group consistently use syntax `.attr` for attribute access and `(
 
 Macro `=>` (`=>>`) combines functions of `.` and `->` (`=>>`) macros by:
 * recognizing **[NEW]** syntax elements ("new" with regard to basic syntax of `->`/`->>`)
-* **[MOD]**ifying .attr/.mth syntax of `->` (`->>`)
-* **[MOD]**ifying expected recognition of `f>` macro
+* **[MOD]** of .attr/.mth syntax of `->` (`->>`)
+* **[MOD]** of expected recognition of `f>` macro
 
 ```hy
 ; - SLOT is position where arg will be placed
@@ -137,7 +139,7 @@ Notice what `=>`/`=>>` modified:
 
 ## `p:` — pipe of partials
 
-`p:` (pipe) has syntax similar to `=>>` macro, but does not need to be called immediately.
+`p:` has syntax similar to `=>>` macro, but does not need to be called immediately.
 > Internally piping is implemented via partial application with
 > [funcy.partial](https://funcy.readthedocs.io/en/stable/funcs.html#partial).
 
@@ -176,7 +178,7 @@ Example:
 <!-- _____________________________________________________________________/ }}}2 -->
 <!-- ■ (l)pluckm, getattrm ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{2 -->
 
-## `(l)pluckm` and `getattrm`
+## `(l)pluckm` and `getattrm` — getters with .attr syntax recognition
 
 Macro `pluckm` extends [funcy.pluck](https://funcy.readthedocs.io/en/stable/colls.html#pluck)
 to be able to recognize `(pluckm .attr xs)` syntax for accessing attributes.
@@ -210,7 +212,7 @@ Macro `getattrm` has single purpose: allow `.attr` syntax for getattr:
 
 <!-- ■ f:: ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{2 -->
 
-## `f::`
+## `f::` — annotator for Callables
 
 `f::` macro is expanded into `Callable` annotation (with args and return types).
 One possible usage might be defining interfaces (when functions are used in that role).
@@ -223,9 +225,9 @@ One possible usage might be defining interfaces (when functions are used in that
 <!-- _____________________________________________________________________/ }}}2 -->
 <!-- ■ def:: ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{2 -->
 
-## `def::`
+## `def::` — Haskellish funciton definition
 
-Macro `def::` defines functions with haskellish signature.
+Macro `def::` defines functions with Haskellish signature.
 
 Basic example:
 ```hy
