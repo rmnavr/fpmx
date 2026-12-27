@@ -8,7 +8,7 @@
 ; _____________________________________________________________________________/ }}}1
 ; Import and Export ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
 
-	import  typing   [List]
+    import  typing   [List]
     import  funcy    [last]
     require fpmx.prelude.from_hyrule [of]
     import  termcolor [colored]
@@ -155,3 +155,7 @@ white         | on_white         |
 
 ; _____________________________________________________________________________/ }}}1
 
+    ; when : = __name__ "__main__"
+    ;     clrz_term_test
+        
+        

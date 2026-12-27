@@ -167,9 +167,9 @@
 
     (import math [dist])    #_ "dist(p, q) -> float | ≈ √((px-qx)² + (py-qy)² ...)"
 
-    (import math [hypot])   #_ "hypot(*coordinates) | = √(x² + y² + ...)" ;;
+    (import math [hypot])   #_ "hypot(x, y, ...) | = √(x² + y² + ...)" ;;
 
-    #_ "normalize(xs) -> xs | will throw error for zero-len vector"
+    #_ "normalize(xs) -> list | = [x/norm(xs), y/norm(xs), ...], will throw error for zero-len vector"
     (defn normalize [xs]
         " devides each coord of vector to vectors norm,
           example: norm of [1, 2, 3] = sqrt(1 + 4 + 9) = sqrt(14) ~= 3.74,

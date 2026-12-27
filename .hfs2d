@@ -1,0 +1,44 @@
+ignore:
+  "scripts\01_doc_generator\__pycache__"
+  "scripts\02_generator_of_fpmx_local\__pycache__"
+  "scripts\03_non_strict_monads_codegen\__pycache__"
+  "scripts\04_pckg_helper\__pycache__"
+  "scripts\__pycache__"
+  "src\fpmx.egg-info"
+  "src\fpmx\__pycache__"
+  "src\fpmx\monads\__pycache__"
+  "src\fpmx\prelude\__pycache__"
+  "src\fpmx\strict\__pycache__"
+  "src\fpmx\term\__pycache__"
+  "tests\__pycache__"
+
+store:
+  "README.md"                  t
+  "_devdocs"                   4 t o
+  "_devdocs\_TODO_fpmx.nau"    t
+  "setup.py"                   t
+  "CHANGELOG.md"               t
+  "docs\01_prelude_cheatsheet_list_view.hy" t
+  "_etc"                       t o
+  "docs\02_prelude_macros.md"  t
+  "src\fpmx\prelude\funcs.hy"  t
+  "src\fpmx\prelude\macros.hy" t
+  "src\fpmx\prelude\from_hyrule.hy" t
+  "src\fpmx\prelude"           t o
+  "tests\_wy_source"           t o
+  "docs"                       3 o
+  "scripts"                    5 o
+  "scripts\01_doc_generator"   o
+  "scripts\02_generator_of_fpmx_local" o
+  "scripts\03_non_strict_monads_codegen" o
+  "src"                        2 o
+  "src\fpmx"                   o
+  "src\fpmx\_wy_source"        2 o
+  "src\fpmx\_wy_source\monads" o
+  "src\fpmx\_wy_source\strict" o
+  "src\fpmx\_wy_source\term"   o
+  "src\fpmx\monads"            3 o
+  "src\fpmx\strict"            3 o
+  "src\fpmx\term"              3 o
+  "tests"                      4 o
+  "scripts\04_pckg_helper"     b o

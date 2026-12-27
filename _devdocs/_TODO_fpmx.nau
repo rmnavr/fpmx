@@ -56,5 +56,12 @@
 
 // ____________________________________________________________________________/ }}}1
 
+	! publish: pip, rdt
 
+	- docs: highlight extras (monads, term, lens)
+	- all_fn, any_fn // lreject (all_fn (partial is_hidden_recursive model #_ SLOT) (...)) fses
 
+	! (oftypeQ number x) -> will it work lol?
+
+	- to_radians/to_degrees
+	- mean/avrg
