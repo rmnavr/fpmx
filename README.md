@@ -1,60 +1,79 @@
 
-<!-- Intro ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
+<!-- fpmx ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
 # fpmx
 
 [F]unctional [P]rogramming [M]ath e[X]tension for hy-lang.
 
 **fpmx** is an opinionated language extension for Hy and Python that brings ergonomics
-of *Mathematica*, *APL*, *Haskell*, and similar FP/math-heavy languages
-directly to the Hy/Python runtime.
+of *Mathematica*, *APL*, *Haskell*, and similar FP/math heavy languages to the Hy/Python runtime.
 
 fpmx is implemented as a two-tier system:
-1. **prelude** — the stable heart of the library optimized for everyday use.
-   It includes over 250 functions, macros and types that define the *fpmx experience*.
-   By importing whole prelude namespace you gain immediate access to a "batteries-included" functional vocabulary.
-   > This is the recommended entry point for all projects
+1. **prelude** — the stable heart of the library, supposed to be used as `from fpmx.prelude import *`.
+   It includes over 250 functions, macros and types that define "batteries-included" fpmx functional vocabulary.
 2. **extras** — a collection of modules that contain specialized, domain-specific, or experimental FP/math features.
 
 <!-- __________________________________________________________________________/ }}}1 -->
-<!-- Features Highlight ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
-# Features highlight
+<!-- Prelude ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
-## Prelude
+# Prelude
 
-Functions:
-* sequence processing with lazy/earger variants: `cycle`/`lcycle`, `partition`/`lpartition`, `lbisect_by`, `starmap`, `lfilter`, `lreversed`, ...
-* buffed getters: `first`/`second`/`last`, `drop`/`take`, `nth`, ...
-* functional wrappers for basic IO: `read_file`, `write_to_file`, ...
-* functional wrappers for regex: `re_sub`, `re_find`, ...
-* functional composition: `compose`, `partial`, `flip`, ...
-* general checkers: `zeroQ`, `negativeQ`, `noneQ`, ...
-* duplicated names for `*` and `+` for intent clarification: `mul`, `smul` (use with strings), `lmul` (use with lists), ...
-* basic operators (like `+`, `/`, `@`, etc.) as functions: `plus`, `div`, `matmul`, ...
-* math-vocabulary: `inc`/`dec`, `half`, `round_to`, `approx_eq`, `exp`, `sin`, `pi`, `rand_float`, ...
-* various helpers: `lprint`, `cur_time`, ...
+## Features highlight
 
-Types:
-* re-export of everyday FP types: `List`, `Dict`, `Enum`, `dataclass`, ...
+Expressive vocabulary for functional composition:
+```hy
+(lmap (partial plus 3) [1 2 3]) ; result: [4 5 6]
+```
 
-Macros:
-* classic utilities from `hyrule`: `case`, `unless`, `->`/`->>`, ...
-* lambdas and lambda-variants of popular FP functions: `fm`, `f>`, `lmapm`, `lfilterm`, ...
-* buffed threaders (they combine: getters, `.` and `->`/`->>` macros): `=>`/`=>>`
-* special treat for Haskellers — function annotation macros: `def::` and `f::`
-* various helpers: `assertm`, `timing`, ...
+Reimport of popular math functions, nice-to-haves math helpers:
+```hy
+(print (sqrt (sin 3)))  
+(round_to 7.53 0.1)     ; 7.5
+(clip (half 7) 1.0 3.0) ; 3.0
+```
 
-Prelude docs:
+Functional wrappers for IO, regex and other everyday helpers:
+```hy
+(setv x (read_file "file1.txt"))
+(write_to_file "file2.txt" x)
+
+(re_sub "1*" "x" "1hey111hey") ; result: "xheyxhye"
+
+(lprint [1 2 3]) ; prints every elem of list on new line
+```
+
+Buffed threaders (`=>` and `=>>` macro):
+```hy
+                         ; ↓ get 1st elem of list  
+(setv extra_vx (=>> balls [0] (.get_vel) .x (inc))
+                         ;     ↑          ↑ attribute access
+                         ;     method access 
+```
+
+Haskellish function signature (`def::` macro):
+```
+(def:: int -> int => (of Optional float)
+       safe_div [x y] (if (zeroQ y) None (div x y)))
+```
+
+And many more.
+
+## Docs
 
 | Link | Description |
 | --- | --- |
-| [Cheatsheet (table form)](docs/00_prelude_cheatsheet_table_view.md) | full doc, clickable table, gives you overview of whole Prelude (prefer this one), has limited description of macros
-| [fpmx macros](docs/02_prelude_macros.md) | more details on prelude macros
+| [Cheatsheet (table form)](docs/00_prelude_cheatsheet_table_view.md) | **Start with this one. It will give you good overview of whole prelude**. Full doc, clickable table, has limited description of prelude macros.
+| [fpmx macros](docs/02_prelude_macros.md) | Detailed description of prelude macros
 
 See also: [Dev cheatsheet (one-liners form)](docs/01_prelude_cheatsheet_list_view.hy) — shortened doc, maybe usefull for quick glance
 
-## Extras
+<!-- __________________________________________________________________________/ }}}1 -->
+<!-- Extras ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
+
+# Extras
+
+Docs:
 
 | Link | Description |
 | --- | --- |
@@ -70,13 +89,12 @@ See also: [Dev cheatsheet (one-liners form)](docs/01_prelude_cheatsheet_list_vie
 
 # Loading fpmx
 
-fpmx, being *language extension* rather than just collection of utils,
-is encouraged to be imported via loader macro.
+fpmx, being *language extension* rather than just collection of utils, is encouraged to be imported via loader macro.
 
 > The reason loader exists is:
-> - hy-lang has different syntax for importing functions (via `import`) and macros (via `require`) —
->   loader removes necessity to remember which one is which
-> - you can combine loading of multiple parts of fpmx in one expression (see below)
+> 1. hy-lang has different syntax for importing functions (via `import`) and macros (via `require`) —
+>    loader removes necessity to remember which one is which
+> 2. you can combine loading of multiple modules of fpmx into one expression (see below)
 
 Load prelude only:
 ```hy
@@ -148,13 +166,13 @@ Tested with versions:
 
 Prelude:
 - functionality is at 90% of reaching stable release
-- some API-breaking changes may still happen, although will probably be very minimal
+- some API-breaking changes may still happen, although will be very minimal and focused
 - sequence processing functions require polishing in following aspects:
   - clear distinction between lazy and eager functions
   - make type annotations more honest (like List vs Iterable issues)
 
 Extra modules:
-- most of them are considered experimental
+- they are considered experimental
 - stable API is not guaranteed
 
 <!-- __________________________________________________________________________/ }}}1 -->

@@ -114,7 +114,7 @@ Macro `=>` (`=>>`) combines functions of `.` and `->` (`=>>`) macros by:
      function             ;               | expanded to: (function SLOT)
      (function a1 a2 ...) ;               | expanded to: (function SLOT a1 a2 ...)
      ((fn [x] (* x 2)))   ;               | expanded to: ((fn [x] (* x 2)) SLOT)
-     (f> (* it 2))        ;               | expanded to: ((fn [it] (* it 2)) SLOT) | *see note below
+     (f> (* it 2))        ; [MOD]         | expanded to: ((fn [it] (* it 2)) SLOT) | *see note below
      )
 
 (=>> obj
