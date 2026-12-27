@@ -640,7 +640,7 @@
         ;
         (setv title
             (if (in fentity.name $ASCII_NAMES_TABLE)
-                 (sconcat "## <a id=\"" (get $ASCII_NAMES_TABLE fentity.name) f"\"></a>{fentity.name}")
+                 (sconcat "<a id=\"" (get $ASCII_NAMES_TABLE fentity.name) f"\"></a>## {fentity.name}")
                  (sconcat "## " fentity.name)))
         ;
         (setv card (fentity2card fentity))
@@ -738,16 +738,16 @@
     ; use headers which md-format will be able to work with
     (setv $ASCII_NAMES_TABLE
         {
-            "->" "hyruleThreading1"
-            "->>" "hyruleThreading2"
-            "as->" "hyruleThreading3"
-            "doto" "hyruleThreading4"
-            "=>" "FPMXThreading1"
-            "=>>" "FPMXThreading2"
-            "f>" "LambdaWithAppl"
-            "p:" "PipeOfPartials"
-            "f::" "Annotator1"
-            "def::" "Annotator2"})
+            "->" "hyrule-threading-a"
+            "->>" "hyrule-threading-b"
+            "as->" "hyrule-threading-c"
+            "doto" "hyrule-threading-d"
+            "=>" "fpmx-threading-a"
+            "=>>" "fpmx-threading-b"
+            "f>" "lambda-with-appl"
+            "p:" "pipe-of-partials"
+            "f::" "annotator-a"
+            "def::" "annotator-b"})
 
 ; _____________________________________________________________________________/ }}}1
 

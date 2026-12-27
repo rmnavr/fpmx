@@ -35,7 +35,7 @@
 
     ; "FPMX Entity — function, macros, etc."
     defclass [dataclass] FEntity []
-        : #^ FEntityKind    kind            
+        : #^ FEntityKind    kind
         : #^ str            kind_str        #_ "used only for non-import-info, typically I use: 'macro' or 'base', but it is arbitrary" ; empty string otherwise
         : #^ str            org_name        #_ "used only for :as imports" ; empty string otherwise
         : #^ str            name            #_ "rpartial"
@@ -48,8 +48,8 @@
 
     defclass [dataclass] DFGroup []  ; Deconstructed FPMX Group
         : #^ str               name
-        : #^ str               subname    
-        : #^ int               order      
+        : #^ str               subname
+        : #^ int               order
         : #^ (of List FEntity) fentities
 
 ; _____________________________________________________________________________/ }}}1
@@ -192,7 +192,7 @@
     defn #^ (of List FGroup)
        \find_fgroups [#^ str code]
         setv _groups : FPMX_GROUP.search_string code
-        lmap 
+        lmap
             fm
               FGroup :name        %1._NAME
                      :subname     %1._SUBNAME
@@ -406,7 +406,7 @@
 ; Regex  for [MACRO] ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
 
     def:: str -> str => (of List DFGroup)
-       \find_macros L code searched_module_name 
+       \find_macros L code searched_module_name
         "will search for macros inside (require `module_name` [...])"
         ;
         setv _whole_expression
@@ -415,7 +415,7 @@
                \code
                 :flags (| re.DOTALL) ; make . match also newline
         ;
-        setv _macro_exprs 
+        setv _macro_exprs
             re_all
                 ; --1--                         --2---   --3--    --4--        --5--        --6--
                 r"(\S+)\s+#_\s+\"\s*\[GROUP\]\s*(\d\d)\s*(.*?):\s*(.*?)\s*\|\s*(.*?)\s*\|\s*(.*?)\s*\""
@@ -443,12 +443,12 @@
        \unite_dfgroups [dfgroups]
         "when found dfgroups with same [order+name+subname], their fentities are unified into one new dfgroup"
         setv _exploded_dfgroups
-            ->> dfgroups                        
-                lmapm                           
+            ->> dfgroups
+                lmapm
                     lzip
                         lmul [it] (len it.fentities)
                        \it.fentities
-                lcat                            ; [ (dfgA, f1A), (dfgA, f2A), (dfgB, f1B), ... ] 
+                lcat                            ; [ (dfgA, f1A), (dfgA, f2A), (dfgB, f1B), ... ]
         ;
         setv _grouped_by_name
             lpartition_by
@@ -456,7 +456,7 @@
                 sorted _exploded_dfgroups :key (fm (. it [0] order))
                                                 ; [ [[dfgA, f1A], [dfgA, f2A]], [[...]], ... ]
         ;
-        lmapm 
+        lmapm
             DFGroup :name      : . it [0] [0] name
                     :subname   : . it [0] [0] subname
                     :order     : . it [0] [0] order
@@ -510,7 +510,7 @@
     def:: (of List DFGroup) => str
        \generate_oneliners_table L dfgroups
         "expects dfgroups to be already order-sorted"
-        ->> dfgroups                    
+        ->> dfgroups
             lpartition_by (fm it.name)
             lmap dfgroups_with_same_name_2str_list
             flatten
@@ -560,7 +560,7 @@
        \dfgroups_with_same_name_to_table_lines
         L\ dfgroups
         setv _dfg0 : first dfgroups
-        setv _line0 : dfgroup_to_md_table_line _dfg0 _dfg0.name 
+        setv _line0 : dfgroup_to_md_table_line _dfg0 _dfg0.name
         setv _linesRest
             lmapm
                 dfgroup_to_md_table_line it ""
@@ -640,7 +640,7 @@
         ;
         setv title
             if : in fentity.name $ASCII_NAMES_TABLE
-                 sconcat "## <a id=\"" (get $ASCII_NAMES_TABLE fentity.name) f"\"></a>{fentity.name}"
+                 sconcat "<a id=\"" (get $ASCII_NAMES_TABLE fentity.name) f"\"></a>## {fentity.name}"
                  sconcat "## " fentity.name
         ;
         setv card  : fentity2card fentity
@@ -733,27 +733,27 @@
         L   "listQ" "tupleQ" "setQ" "iteratorQ" "iterableQ" "number" "pi"
 
     ; typically function named 'partial' should be layed out in
-    ; the doc under 'partial' header; 
-    ; but for macro '->' md-format of links fails, so need to 
+    ; the doc under 'partial' header;
+    ; but for macro '->' md-format of links fails, so need to
     ; use headers which md-format will be able to work with
     setv $ASCII_NAMES_TABLE
-        C               
-            "->"     "hyruleThreading1" 
-            "->>"    "hyruleThreading2" 
-            "as->"   "hyruleThreading3" 
-            "doto"   "hyruleThreading4" 
-            "=>"     "FPMXThreading1"   
-            "=>>"    "FPMXThreading2"   
-            "f>"     "LambdaWithAppl"   
-            "p:"     "PipeOfPartials"   
-            "f::"    "Annotator1"       
-            "def::"  "Annotator2"       
+        C
+            "->"     "hyrule-threading-a"
+            "->>"    "hyrule-threading-b"
+            "as->"   "hyrule-threading-c"
+            "doto"   "hyrule-threading-d"
+            "=>"     "fpmx-threading-a"
+            "=>>"    "fpmx-threading-b"
+            "f>"     "lambda-with-appl"
+            "p:"     "pipe-of-partials"
+            "f::"    "annotator-a"
+            "def::"  "annotator-b"
 
 ; _____________________________________________________________________________/ }}}1
 
     setv $SOURCE1           "src/fpmx/prelude/funcs.hy"
     setv $SOURCE2           "src/fpmx/prelude/__init__macros.hy"
-    setv $TARGET_HY_FILE    "docs/01_prelude_cheatsheet_list_view.hy" 
+    setv $TARGET_HY_FILE    "docs/01_prelude_cheatsheet_list_view.hy"
     setv $TARGET_MD_FILE    "docs/00_prelude_cheatsheet_table_view.md"
 
     setv _code_funcs  : read_file $SOURCE1
