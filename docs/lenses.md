@@ -3,13 +3,13 @@
 
 # fpmx lenses
 
-Lenses macros should be used together with [lenses](https://github.com/ingolemo/python-lenses) library.
+Lenses macros should be used together with the [lenses](https://github.com/ingolemo/python-lenses) library.
 They simplify lens definition, composition and application.
 
-> Lenses is Haskell-inspired library for working with deeply nested immutable data.
+> Lenses is a Haskell-inspired library for working with deeply nested immutable data.
 > Lenses can be seen as buffed getters and setters.
 
-Loading module:
+Loading the module:
 ```hy
 ; via loader:
 (require fpmx.loader [load_fpmx])
@@ -28,14 +28,14 @@ Loading module:
 # Cheatsheet
 
 In order to see what role fpmx-lenses macros play,
-below cheatsheet is given for lenses library as a whole, not just for fpmx macros.
+the cheatsheet below is given for the lenses library as a whole, not just for fpmx macros.
 
-## lenses cheatsheet (for original lenses library)
+## lenses cheatsheet (for the original lenses library)
 
-Most important objects in lenses are UL (UnboundLens) and SF (StateFunction),
+The most important objects in lenses are UL (UnboundLens) and SF (StateFunction),
 which will be further referred to as UL and SF.
 
-Also, in examples below, `lens` object is the one you import from lenses library:
+Also, in examples below, the `lens` object is the one you import from the lenses library:
 ```hy
 (import lenses [lens])
 
@@ -70,7 +70,7 @@ SF ("final" getters/setters):
 (. lens [1] (Each) (modify (fn [x] (str x))))   ; /
 ```
 
-Calling methods on focus:
+Calling methods on the focus:
 ```hy
 (. lens [1] [2] (call "__mul__" 10)) ; returns full data, calls method of focused object
                                      ; (avoid usage of mutating methods);
@@ -79,7 +79,7 @@ Calling methods on focus:
 (* (. lens [0] [2]) 10)
 
 (. lens [1] (call_mut "sort" :shallow True)))   ; this is proper way to call mutating methods,
-(. lens [1] (call_mut "sort" :shallow False)))  ; shallow=False will use deepcopy internaly;
+(. lens [1] (call_mut "sort" :shallow False)))  ; shallow=False will use deepcopy internally;
 (. lens [1] (call_mut_sort   :shallow True)))   ; <- alternative syntax
 ```
 
@@ -93,7 +93,7 @@ Important lens methods (short info):
 (Keys)              ; /
 (Filter (fn [x] (< x 100)))
 (Instance str)      ; checks if focus is str
-(Contains "item")   ; with (get) will return True/False, with set True/False will add/remove to data
+(Contains "item")   ; with (get) will return True/False, with (set) True/False will add/remove to data
 
 ; work only with getter:
 (Fold ...)               ; getter with multiple foci
@@ -109,14 +109,14 @@ Helpers:
 
 ; note that if your data has field "kind",
 ; you should use (GetAttr "kind") to not get
-; into the shaddow of lens inner "kind" method
+; into the shadow of the lens inner "kind" method
 ```
 
 ## fpmx lenses macros
 
 ### lns syntax (fpmx)
 
-`lns` macro offers new syntax for lens object:
+`lns` macro offers a new syntax for the lens object:
 
 ```hy
 ; standalone numbers, strings and variables are recognized as index access:
@@ -126,7 +126,7 @@ Helpers:
 (lns .attr)                 ; (. lens attr)
                             ; (. lens (GetAttr "attr"))
 
-; expressions surrounded by parentheses) are seen as is:
+; expressions surrounded by parentheses are seen as is:
 (lns (Each) (set 3))        ; (. lens (Each) (set 3))
 
 ; to ensure arbitrary expression is recognized as index, use square brackets:
@@ -134,8 +134,8 @@ Helpers:
 (lns [(+ i 3)])             ; (. lens [(+ i 3)]) // works ok
 
 ; lns macro recognizes 4 special forms:
-(lns 1 (mth> .sort))                ; (. lens (call "sort")
-(lns 1 (mut> .copy :shallow True))  ; (. lens (call_mut "copy" :shallow True)
+(lns 1 (mth> .sort))                ; (. lens (call "sort"))
+(lns 1 (mut> .copy :shallow True))  ; (. lens (call_mut "copy" :shallow True))
 (lns 1 (dndr>  / 3))                ; (/ (. lens [1]) 3)
 (lns 1 (dndr>> / 3))                ; (/ 3 (. lens [1]))
 ```
@@ -154,7 +154,7 @@ All fpmx macros recognize `lns` syntax described above.
 ; l>= also rebinds result to same name:
 (l>= xs 1 (Each) (modify sqrt))         ; (setv xs ((. lens [1] (Each) (modify sqrt)) xs))
 
-; &+ is used to define SF via combination of ULs and obligatory getter/setter at the end:
+; &+ is used to define SF via a combination of ULs and an obligatory getter/setter at the end:
 (&+ (lns 1) (. lens [2]) (set "here"))  ; (& (. lens [1]) (. lens [2] (set "here")))
 
 ; &+> also applies composed SF:

@@ -589,7 +589,7 @@
     def:: FEntity => str
        \fentity_to_hoverable
         L\ fentity
-        setv title       fentity.name
+        setv title fentity.name
         setv tooltip
             cond
                 and : eq fentity.signature "" :: eq fentity.descr ""
@@ -602,9 +602,9 @@
                 sconcat ":: " fentity.signature " :: " fentity.descr
         setv target_link
             if : in fentity.name $ASCII_NAMES_TABLE
-                 sconcat "#" (get $ASCII_NAMES_TABLE fentity.name 1)
-                 sconcat "#" fentity.name
-        return f"<span title=\"{tooltip}\">[`{title}`]({target_link})</span>"
+                 get $ASCII_NAMES_TABLE fentity.name
+                \fentity.name
+        return f"<span title=\"{tooltip}\">[`{title}`](#{target_link})</span>"
 
 ; _____________________________________________________________________________/ }}}1
 ; assembly ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
@@ -640,7 +640,7 @@
         ;
         setv title
             if : in fentity.name $ASCII_NAMES_TABLE
-                 sconcat "## " (get $ASCII_NAMES_TABLE fentity.name 0)
+                 sconcat "## <a id=\"" (get $ASCII_NAMES_TABLE fentity.name) f"\"></a>{fentity.name}"
                  sconcat "## " fentity.name
         ;
         setv card  : fentity2card fentity
@@ -722,7 +722,7 @@
 
     setv $HEADER1        "fpmx Prelude cheatsheet"
     setv $HEADER2        "Detailed descriptions"
-    setv $BACKLINK       f"[go up](#{$HEADER1})"
+    setv $BACKLINK       f"[go up](#fpmx-prelude-cheatsheet)"
 
 ; _____________________________________________________________________________/ }}}1
 ; GLOB VARS  (for md table) ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
@@ -730,25 +730,24 @@
     ; for this functions help-card will not be printed
     ; (like because for StrictNumber it will give help on Union, which is useless)
     setv $SUPPRESS_HELP
-        L   "listQ" "tupleQ" "setQ" "iteratorQ" "iterableQ" "number"
-            ; "StrictNumber" "validateF" "Result" "Maybe" "Nothing"
+        L   "listQ" "tupleQ" "setQ" "iteratorQ" "iterableQ" "number" "pi"
 
     ; typically function named 'partial' should be layed out in
     ; the doc under 'partial' header; 
     ; but for macro '->' md-format of links fails, so need to 
     ; use headers which md-format will be able to work with
     setv $ASCII_NAMES_TABLE
-        C               ; md header         ; link
-            "->"     #: "hyruleThreading1"  "hyruleThreading1"
-            "->>"    #: "hyruleThreading2"  "hyruleThreading2"
-            "as->"   #: "hyruleThreading3"  "hyruleThreading3"
-            "doto"   #: "hyruleThreading4"  "hyruleThreading4"
-            "=>"     #: "FPMXThreading1"    "FPMXThreading1"
-            "=>>"    #: "FPMXThreading2"    "FPMXThreading2"
-            "f>"     #: "LambdaWithAppl"    "LambdaWithAppl"
-            "p:"     #: "PipeOfPartials"    "PipeOfPartials"
-            "f::"    #: "Annotator1"        "Annotator1"
-            "def::"  #: "Annotator2"        "Annotator2"
+        C               
+            "->"     "hyruleThreading1" 
+            "->>"    "hyruleThreading2" 
+            "as->"   "hyruleThreading3" 
+            "doto"   "hyruleThreading4" 
+            "=>"     "FPMXThreading1"   
+            "=>>"    "FPMXThreading2"   
+            "f>"     "LambdaWithAppl"   
+            "p:"     "PipeOfPartials"   
+            "f::"    "Annotator1"       
+            "def::"  "Annotator2"       
 
 ; _____________________________________________________________________________/ }}}1
 

@@ -5,12 +5,12 @@
 
 [F]unctional [P]rogramming [M]ath e[X]tension for hy-lang.
 
-**fpmx** is an opinionated language extension for Hy and Python that brings ergonomics
-of *Mathematica*, *APL*, *Haskell*, and similar FP/math heavy languages to the Hy/Python runtime.
+**fpmx** is an opinionated language extension for Hy and Python that brings the ergonomics
+of *Mathematica*, *APL*, *Haskell*, and similar FP/math-heavy languages to the Hy/Python runtime.
 
 fpmx is implemented as a two-tier system:
-1. **prelude** — the stable heart of the library, supposed to be used as `from fpmx.prelude import *`.
-   It includes over 250 functions, macros and types that define "batteries-included" fpmx functional vocabulary.
+1. **prelude** — the stable heart of the library, meant to be used as `from fpmx.prelude import *`.
+   It includes over 250 functions, macros and types that define the "batteries-included" fpmx functional vocabulary.
 2. **extras** — a collection of modules that contain specialized, domain-specific, or experimental FP/math features.
 
 <!-- __________________________________________________________________________/ }}}1 -->
@@ -25,7 +25,7 @@ Expressive vocabulary for functional composition:
 (lmap (partial plus 3) [1 2 3]) ; result: [4 5 6]
 ```
 
-Reimport of popular math functions, nice-to-haves math helpers:
+Reimport of popular math functions, nice-to-have math helpers:
 ```hy
 (print (sqrt (sin 3)))  
 (round_to 7.53 0.1)     ; 7.5
@@ -42,7 +42,7 @@ Functional wrappers for IO, regex and other everyday helpers:
 (lprint [1 2 3]) ; prints every elem of list on new line
 ```
 
-Buffed threaders (`=>` and `=>>` macro):
+Buffed threaders (`=>` and `=>>` macros):
 ```hy
                          ; ↓ get 1st elem of list  
 (setv extra_vx (=>> balls [0] (.get_vel) .x (inc))
@@ -65,7 +65,8 @@ And many more.
 | [Cheatsheet (table form)](docs/00_prelude_cheatsheet_table_view.md) | **Start with this one. It will give you good overview of whole prelude**. Full doc, clickable table, has limited description of prelude macros.
 | [fpmx macros](docs/02_prelude_macros.md)                            | Detailed description of prelude macros
 
-See also: [Dev cheatsheet (one-liners form)](docs/01_prelude_cheatsheet_list_view.hy) — shortened doc, maybe usefull for quick glance
+See also: [Dev cheatsheet (one-liners form)](docs/01_prelude_cheatsheet_list_view.hy) —
+shortened doc, also lists hy/python built-ins for big picture, useful for quick reference
 
 <!-- __________________________________________________________________________/ }}}1 -->
 <!-- Extras ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
@@ -76,23 +77,23 @@ Docs:
 
 | Link | Description |
 | ---  | ---         |
-| [utils for terminal](docs/terminal.md) | ANSI-escape-style coloring, quick plotting, etc.
-| [strict typing](docs/strict_typing.md) | Offers some helpers for strict type checking. Requires [pydantic](https://github.com/pydantic/pydantic)
-| [monads](docs/monads.md)               | Maybe and Result monad, WriterMaybe transformer. Have opinionated function-first API (contrast it with "method chaining" API). Implemented in normal and strict (requiring [pydantic](https://github.com/pydantic/pydantic)) variants
-| [lenses](docs/lenses.md)               | Macros for nicer lens syntax. Uses [lenses](https://github.com/ingolemo/python-lenses) (Haskellish library for working with deeply nested structures)
+| [utils for terminal](docs/terminal.md) | ANSI-escape-style coloring, quick plotting, etc. |
+| [strict typing](docs/strict_typing.md) | Offers some helpers for strict type checking. Requires [pydantic](https://github.com/pydantic/pydantic) |
+| [monads](docs/monads.md)               | Maybe and Result monads, WriterMaybe transformer. Have an opinionated function-first API (contrast it with "method chaining" API). Implemented in normal and strict (requiring [pydantic](https://github.com/pydantic/pydantic)) variants. |
+| [lenses](docs/lenses.md)               | Macros for nicer lens syntax. Uses [lenses](https://github.com/ingolemo/python-lenses) (a Haskellish library for working with deeply nested structures). |
 
-> Modules that require `pydantic` may be slower to load, this is one of the reasons for excluding them from Prelude.
+> Modules that require `pydantic` may be slower to load; this is one of the reasons for excluding them from Prelude.
 
 <!-- __________________________________________________________________________/ }}}1 -->
 <!-- Loader ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
 # Loading fpmx
 
-fpmx, being *language extension* rather than just collection of utils, is encouraged to be imported via loader macro.
+fpmx, being a *language extension* rather than just a collection of utils, is encouraged to be imported via a loader macro.
 
-> The reason loader exists is:
-> 1. hy-lang has different syntax for importing functions (via `import`) and macros (via `require`) —
->    loader removes necessity to remember which one is which
+> The reason the loader exists is:
+> 1. hy-lang has a different syntax for importing functions (via `import`) and macros (via `require`) —
+>    the loader removes the necessity to remember which one is which
 > 2. you can combine loading of multiple modules of fpmx into one expression (see below)
 
 Load prelude only:
@@ -155,7 +156,7 @@ Tested with versions:
   * [pydantic](https://github.com/pydantic/pydantic) 2.12.3
 
 > `hyrule` lib is not in the dependencies list,
-> since fpmx internally replicates some of it's macros (like `->`, `case` and others).
+> since fpmx internally replicates some of its macros (like `->`, `case` and others).
 > This is done to increase fpmx startup speed.
 
 <!-- __________________________________________________________________________/ }}}1 -->
@@ -164,9 +165,9 @@ Tested with versions:
 # Project status
 
 Prelude:
-- functionality is at 90% of reaching stable release
-- some API-breaking changes may still happen, although will be very minimal and focused
-- sequence processing functions require polishing in following aspects:
+- functionality is at 90% of the way to a stable release
+- some API-breaking changes may still happen, although they will be very minimal and focused
+- sequence processing functions require polishing in the following aspects:
   - clear distinction between lazy and eager functions
   - make type annotations more honest (like List vs Iterable issues)
 

@@ -29,8 +29,8 @@ DEFN: fpmx            | zerolenQ                 :: zerolenQ(xs)  ; checks direc
 
 === Math ===
 ;: basics:
-DEFN: fpmx            | dec                      :: inc(n)  ; = n + 1
-DEFN: fpmx            | inc                      :: dec(n)  ; = n - 1
+DEFN: fpmx            | dec                      :: dec(n)  ; = n - 1
+DEFN: fpmx            | inc                      :: inc(n)  ; = n + 1
 DEFN: fpmx            | sign                     :: sign(n)  ; will give 0 for n=0
 ;: multiples:
 DEFN: fpmx            | half                     :: half(x)  ; = x/2
@@ -59,12 +59,12 @@ FROM: math            | pi                       ; literally just float pi=3.14.
 FROM: math            | sin                      :: sin(x)  ; x is in radians
 FROM: math            | cos                      :: cos(x)  ; x is in radians
 FROM: math            | tan                      :: tan(x)  ; x is in radians, will give smth like 1.6E+16 for x = pi
-FROM: math            | degrees                  :: degrees(x)  ; x in radians is converted to degrees
-FROM: math            | radians                  :: radians(x)  ; x in degrees is converted to radians
 FROM: math            | acos                     :: acos(x)  ; x is in radians, result is between 0 and pi
 FROM: math            | asin                     :: asin(x)  ; x is in radians, result is between -pi/2 and pi/2
-FROM: math            | atan                     :: asin(x)  ; x is in radians, result is between -pi/2 and pi/2
+FROM: math            | atan                     :: atan(x)  ; x is in radians, result is between -pi/2 and pi/2
 FROM: math            | atan2                    :: atan2(y, x)  ; both signs are considered
+FROM: math            | to_degrees (<-degrees)   :: to_degrees(x)  ; x in radians is converted to degrees
+FROM: math            | to_radians (<-radians)   :: to_radians(x)  ; x in degrees is converted to radians
 ;: random:
 FROM: random          | choice                   :: choice(seq) -> Elem  ; throws error for empty list
 FROM: random          | rand_int (<-randint)     :: rand_int(a, b) -> int  ; returns random integer in range [a, b] including both end points

@@ -79,7 +79,7 @@
 
     #_ "strQ(x) | checks literally if type(x) == str, will also work with StrictStr from pydantic"
     (defn strQ [x]
-        "checks literally if type(x) == int or type(x) == float"
+        "checks literally if type(x) == str"
         (= (type x) str))
 
     #_ "dictQ(x) | checks literally if type(x) == dict"
@@ -112,10 +112,10 @@
 
 ; [GROUP] 10 Math: basics ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
 
-    #_ "inc(n) | = n + 1"
+    #_ "dec(n) | = n - 1"
     (defn dec [n] (- n 1))
 
-    #_ "dec(n) | = n - 1"
+    #_ "inc(n) | = n + 1"
     (defn inc [n] (+ n 1))
 
     #_ "sign(n) | will give 0 for n=0"
@@ -204,12 +204,12 @@
     (import math [sin])     #_ "sin(x) | x is in radians"
     (import math [cos])     #_ "cos(x) | x is in radians"
     (import math [tan])     #_ "tan(x) | x is in radians, will give smth like 1.6E+16 for x = pi"
-    (import math [degrees]) #_ "degrees(x) | x in radians is converted to degrees"
-    (import math [radians]) #_ "radians(x) | x in degrees is converted to radians"
     (import math [acos])    #_ "acos(x) | x is in radians, result is between 0 and pi"
     (import math [asin])    #_ "asin(x) | x is in radians, result is between -pi/2 and pi/2"
-    (import math [atan])    #_ "asin(x) | x is in radians, result is between -pi/2 and pi/2"
+    (import math [atan])    #_ "atan(x) | x is in radians, result is between -pi/2 and pi/2"
     (import math [atan2])   #_ "atan2(y, x) | both signs are considered"
+    (import math [degrees :as to_degrees]) #_ "to_degrees(x) | x in radians is converted to degrees"
+    (import math [radians :as to_radians]) #_ "to_radians(x) | x in degrees is converted to radians"
 
 ; _____________________________________________________________________________/ }}}1
 ; [GROUP] 16 Math: random ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1

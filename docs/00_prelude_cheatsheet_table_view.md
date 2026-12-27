@@ -6,12 +6,12 @@
 | Checks | math | <span title=":: evenQ(x) ::">[`evenQ`](#evenQ)</span> <span title=":: oddQ(x) ::">[`oddQ`](#oddQ)</span> <span title=":: zeroQ(x) :: checks directly via (= x 0)">[`zeroQ`](#zeroQ)</span> <span title=":: negativeQ(x) :: checks directly via (< x 0)">[`negativeQ`](#negativeQ)</span> <span title=":: positiveQ(x) :: checks directly via (> x 0)">[`positiveQ`](#positiveQ)</span> |  |
 |  | type checks | <span title="">[`noneQ`](#noneQ)</span> <span title="">[`notnoneQ`](#notnoneQ)</span> <span title=":: oftypeQ(tp, x) :: checks directly via (= (type x) tp)">[`oftypeQ`](#oftypeQ)</span> <span title=":: ofinstQ(tp, x) :: checks directly via (isinstance x tp)">[`ofinstQ`](#ofinstQ)</span> <span title=":: intQ(x) :: checks literally if type(x) == int, will also work with StrictInt from pydantic">[`intQ`](#intQ)</span> <span title=":: floatQ(x) :: checks literally if type(x) == float, will also work with StrictFloat from pydantic">[`floatQ`](#floatQ)</span> <span title=":: numberQ(x) :: checks for intQ or floatQ, will also work with StrictInt/StrictFloat from pydantic">[`numberQ`](#numberQ)</span> <span title=":: strQ(x) :: checks literally if type(x) == str, will also work with StrictStr from pydantic">[`strQ`](#strQ)</span> <span title=":: dictQ(x) :: checks literally if type(x) == dict">[`dictQ`](#dictQ)</span> <span title=":: listQ(value) :: checks if value is list">[`listQ`](#listQ)</span> <span title=":: tupleQ(value) :: checks if value is tuple">[`tupleQ`](#tupleQ)</span> <span title=":: setQ(value) :: checks if value is set">[`setQ`](#setQ)</span> <span title=":: iteratorQ(value) :: checks if value is iterator">[`iteratorQ`](#iteratorQ)</span> <span title=":: iterableQ(value) :: checks if value is iterable">[`iterableQ`](#iterableQ)</span> |  |
 |  | etc | <span title=":: trueQ(x) :: checks directly via (= x True)">[`trueQ`](#trueQ)</span> <span title=":: falseQ(x) :: checks directly via (= x False)">[`falseQ`](#falseQ)</span> <span title=":: oflenQ(n, xs) :: checks directly via (= (len xs) n)">[`oflenQ`](#oflenQ)</span> <span title=":: zerolenQ(xs) :: checks directly via (= (len xs) 0)">[`zerolenQ`](#zerolenQ)</span> |  |
-| Math | basics | <span title=":: inc(n) :: = n + 1">[`dec`](#dec)</span> <span title=":: dec(n) :: = n - 1">[`inc`](#inc)</span> <span title=":: sign(n) :: will give 0 for n=0">[`sign`](#sign)</span> |  |
+| Math | basics | <span title=":: dec(n) :: = n - 1">[`dec`](#dec)</span> <span title=":: inc(n) :: = n + 1">[`inc`](#inc)</span> <span title=":: sign(n) :: will give 0 for n=0">[`sign`](#sign)</span> |  |
 |  | multiples | <span title=":: half(x) :: = x/2">[`half`](#half)</span> <span title=":: double(x) :: = x*2">[`double`](#double)</span> <span title=":: reciprocal(x) :: = 1/x ; throws error for x=0">[`reciprocal`](#reciprocal)</span> |  |
 |  | rounding | <span title="floor(1.9) = 1">[`floor`](#floor)</span> <span title="ceil(1.1) = 2">[`ceil`](#ceil)</span> <span title=":: round_to(n, step) :: rounds to closest multiple of step: round_to(9.1, 1.5) == 9.0">[`round_to`](#round_to)</span> <span title=":: clip(x, lower, upper) :: clips x to fit in lower <= x <= upper limit">[`clip`](#clip)</span> <span title="approx_eq(a, b, *, rel_tol=1e-09, abs_tol=0.0)">[`approx_eq`](#approx_eq)</span> |  |
 |  | squaring | <span title=":: sqrt(n) :: = √n">[`sqrt`](#sqrt)</span> <span title=":: squared(x) :: = pow(x,2)">[`squared`](#squared)</span> <span title=":: dist(p, q) -> float :: ≈ √((px-qx)² + (py-qy)² ...)">[`dist`](#dist)</span> <span title=":: hypot(x, y, ...) :: = √(x² + y² + ...)">[`hypot`](#hypot)</span> <span title=":: normalize(xs) -> list :: = [x/norm(xs), y/norm(xs), ...], will throw error for zero-len vector">[`normalize`](#normalize)</span> |  |
 |  | exponents | <span title=":: exp(x) ::">[`exp`](#exp)</span> <span title=":: log(x, base=math.e) ::">[`log`](#log)</span> <span title=":: ln(x) :: = math.log(x, math.e) ; coexists with log for clarity">[`ln`](#ln)</span> <span title=":: log10(x) ::">[`log10`](#log10)</span> |  |
-|  | trigonometry | <span title="literally just float pi=3.14...">[`pi`](#pi)</span> <span title=":: sin(x) :: x is in radians">[`sin`](#sin)</span> <span title=":: cos(x) :: x is in radians">[`cos`](#cos)</span> <span title=":: tan(x) :: x is in radians, will give smth like 1.6E+16 for x = pi">[`tan`](#tan)</span> <span title=":: degrees(x) :: x in radians is converted to degrees">[`degrees`](#degrees)</span> <span title=":: radians(x) :: x in degrees is converted to radians">[`radians`](#radians)</span> <span title=":: acos(x) :: x is in radians, result is between 0 and pi">[`acos`](#acos)</span> <span title=":: asin(x) :: x is in radians, result is between -pi/2 and pi/2">[`asin`](#asin)</span> <span title=":: asin(x) :: x is in radians, result is between -pi/2 and pi/2">[`atan`](#atan)</span> <span title=":: atan2(y, x) :: both signs are considered">[`atan2`](#atan2)</span> |  |
+|  | trigonometry | <span title="literally just float pi=3.14...">[`pi`](#pi)</span> <span title=":: sin(x) :: x is in radians">[`sin`](#sin)</span> <span title=":: cos(x) :: x is in radians">[`cos`](#cos)</span> <span title=":: tan(x) :: x is in radians, will give smth like 1.6E+16 for x = pi">[`tan`](#tan)</span> <span title=":: acos(x) :: x is in radians, result is between 0 and pi">[`acos`](#acos)</span> <span title=":: asin(x) :: x is in radians, result is between -pi/2 and pi/2">[`asin`](#asin)</span> <span title=":: atan(x) :: x is in radians, result is between -pi/2 and pi/2">[`atan`](#atan)</span> <span title=":: atan2(y, x) :: both signs are considered">[`atan2`](#atan2)</span> <span title=":: to_degrees(x) :: x in radians is converted to degrees">[`to_degrees`](#to_degrees)</span> <span title=":: to_radians(x) :: x in degrees is converted to radians">[`to_radians`](#to_radians)</span> |  |
 |  | random | <span title=":: choice(seq) -> Elem :: throws error for empty list">[`choice`](#choice)</span> <span title=":: rand_int(a, b) -> int :: returns random integer in range [a, b] including both end points">[`rand_int`](#rand_int)</span> <span title=":: rand_float(a, b) -> float :: range is [a, b) or [a, b] depending on rounding">[`rand_float`](#rand_float)</span> <span title=":: rand01() -> float :: generates random number in interval [0, 1)">[`rand01`](#rand01)</span> |  |
 |  | reductions | <span title=":: sums(seq [, acc]) -> generator :: reductions with addition function">[`sums`](#sums)</span> <span title=":: lsums(seq [, acc]) -> list :: list version of sums">[`lsums`](#lsums)</span> <span title=":: product(iterable, /, *, start=1) :: product([2, 3, 5]) = 30">[`product`](#product)</span> |  |
 | Operator to functions | math | <span title=":: minus(x, y) = x - y ::">[`minus`](#minus)</span> <span title=":: neg(n) :: = -1 * n">[`neg`](#neg)</span> <span title=":: mod(5, 2) :: = 1">[`mod`](#mod)</span> <span title="'@' as function">[`matmul`](#matmul)</span> <span title=":: div(a, b) ::">[`div`](#div)</span> |  |
@@ -45,7 +45,7 @@
 
 ## evenQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: evenQ (= funcy.even)
@@ -61,7 +61,7 @@ even(x)
 
 ## oddQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: oddQ (= funcy.odd)
@@ -77,7 +77,7 @@ odd(x)
 
 ## zeroQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: zeroQ
@@ -95,7 +95,7 @@ zeroQ(x)
 
 ## negativeQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: negativeQ
@@ -113,7 +113,7 @@ negativeQ(x)
 
 ## positiveQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: positiveQ
@@ -131,7 +131,7 @@ positiveQ(x)
 
 ## noneQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: noneQ (= funcy.isnone)
@@ -146,7 +146,7 @@ isnone(x)
 
 ## notnoneQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: notnoneQ (= funcy.notnone)
@@ -161,7 +161,7 @@ notnone(x)
 
 ## oftypeQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: oftypeQ
@@ -179,7 +179,7 @@ oftypeQ(tp, x)
 
 ## ofinstQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: ofinstQ
@@ -197,7 +197,7 @@ ofinstQ(tp, x)
 
 ## intQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: intQ
@@ -215,7 +215,7 @@ intQ(x)
 
 ## floatQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: floatQ
@@ -233,7 +233,7 @@ floatQ(x)
 
 ## numberQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: numberQ
@@ -251,7 +251,7 @@ numberQ(x)
 
 ## strQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: strQ
@@ -264,12 +264,12 @@ Info: checks literally if type(x) == str, will also work with StrictStr from pyd
 Help on function strQ in module fpmx.prelude.funcs:
 
 strQ(x)
-    checks literally if type(x) == int or type(x) == float
+    checks literally if type(x) == str
 ```
 
 ## dictQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: dictQ
@@ -287,7 +287,7 @@ dictQ(x)
 
 ## listQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: listQ (= funcy.is_list)
@@ -298,7 +298,7 @@ Info: checks if value is list
 
 ## tupleQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: tupleQ (= funcy.is_tuple)
@@ -309,7 +309,7 @@ Info: checks if value is tuple
 
 ## setQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: setQ (= funcy.is_set)
@@ -320,7 +320,7 @@ Info: checks if value is set
 
 ## iteratorQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: iteratorQ (= funcy.is_iter)
@@ -331,7 +331,7 @@ Info: checks if value is iterator
 
 ## iterableQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: iterableQ (= funcy.iterable)
@@ -342,7 +342,7 @@ Info: checks if value is iterable
 
 ## trueQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: trueQ
@@ -360,7 +360,7 @@ trueQ(x)
 
 ## falseQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: falseQ
@@ -378,7 +378,7 @@ falseQ(x)
 
 ## oflenQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: oflenQ
@@ -396,7 +396,7 @@ oflenQ(n, xs)
 
 ## zerolenQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: zerolenQ
@@ -414,13 +414,13 @@ zerolenQ(xs)
 
 ## dec
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: dec
 Kind: FPMX original
-Sgnt: inc(n)
-Info: = n + 1
+Sgnt: dec(n)
+Info: = n - 1
 ```
 
 ```hy
@@ -431,13 +431,13 @@ dec(n)
 
 ## inc
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: inc
 Kind: FPMX original
-Sgnt: dec(n)
-Info: = n - 1
+Sgnt: inc(n)
+Info: = n + 1
 ```
 
 ```hy
@@ -448,7 +448,7 @@ inc(n)
 
 ## sign
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: sign
@@ -465,7 +465,7 @@ sign(x)
 
 ## half
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: half
@@ -483,7 +483,7 @@ half(x)
 
 ## double
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: double
@@ -501,7 +501,7 @@ double(x)
 
 ## reciprocal
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: reciprocal
@@ -519,7 +519,7 @@ reciprocal(x)
 
 ## floor
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: floor
@@ -538,7 +538,7 @@ floor(x, /)
 
 ## ceil
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: ceil
@@ -557,7 +557,7 @@ ceil(x, /)
 
 ## round_to
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: round_to
@@ -574,7 +574,7 @@ round_to(n, step)
 
 ## clip
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: clip
@@ -592,7 +592,7 @@ clip(x, lower, upper)
 
 ## approx_eq
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: approx_eq (= math.isclose)
@@ -625,7 +625,7 @@ isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)
 
 ## sqrt
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: sqrt
@@ -643,7 +643,7 @@ sqrt(x, /)
 
 ## squared
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: squared
@@ -661,7 +661,7 @@ squared(x)
 
 ## dist
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: dist
@@ -685,7 +685,7 @@ dist(p, q, /)
 
 ## hypot
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: hypot
@@ -714,7 +714,7 @@ hypot(*coordinates)
 
 ## normalize
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: normalize
@@ -736,7 +736,7 @@ normalize(xs)
 
 ## exp
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: exp
@@ -753,7 +753,7 @@ exp(x, /)
 
 ## log
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: log
@@ -773,7 +773,7 @@ log(...)
 
 ## ln
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: ln
@@ -790,7 +790,7 @@ ln(x)
 
 ## log10
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: log10
@@ -807,7 +807,7 @@ log10(x, /)
 
 ## pi
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: pi
@@ -815,197 +815,9 @@ Kind: Reimport from [math]
 Info: literally just float pi=3.14...
 ```
 
-```hy
-Help on float object:
-
-class float(object)
- |  float(x=0, /)
- |
- |  Convert a string or number to a floating-point number, if possible.
- |
- |  Methods defined here:
- |
- |  __abs__(self, /)
- |      abs(self)
- |
- |  __add__(self, value, /)
- |      Return self+value.
- |
- |  __bool__(self, /)
- |      True if self else False
- |
- |  __ceil__(self, /)
- |      Return the ceiling as an Integral.
- |
- |  __divmod__(self, value, /)
- |      Return divmod(self, value).
- |
- |  __eq__(self, value, /)
- |      Return self==value.
- |
- |  __float__(self, /)
- |      float(self)
- |
- |  __floor__(self, /)
- |      Return the floor as an Integral.
- |
- |  __floordiv__(self, value, /)
- |      Return self//value.
- |
- |  __format__(self, format_spec, /)
- |      Formats the float according to format_spec.
- |
- |  __ge__(self, value, /)
- |      Return self>=value.
- |
- |  __getnewargs__(self, /)
- |
- |  __gt__(self, value, /)
- |      Return self>value.
- |
- |  __hash__(self, /)
- |      Return hash(self).
- |
- |  __int__(self, /)
- |      int(self)
- |
- |  __le__(self, value, /)
- |      Return self<=value.
- |
- |  __lt__(self, value, /)
- |      Return self<value.
- |
- |  __mod__(self, value, /)
- |      Return self%value.
- |
- |  __mul__(self, value, /)
- |      Return self*value.
- |
- |  __ne__(self, value, /)
- |      Return self!=value.
- |
- |  __neg__(self, /)
- |      -self
- |
- |  __pos__(self, /)
- |      +self
- |
- |  __pow__(self, value, mod=None, /)
- |      Return pow(self, value, mod).
- |
- |  __radd__(self, value, /)
- |      Return value+self.
- |
- |  __rdivmod__(self, value, /)
- |      Return divmod(value, self).
- |
- |  __repr__(self, /)
- |      Return repr(self).
- |
- |  __rfloordiv__(self, value, /)
- |      Return value//self.
- |
- |  __rmod__(self, value, /)
- |      Return value%self.
- |
- |  __rmul__(self, value, /)
- |      Return value*self.
- |
- |  __round__(self, ndigits=None, /)
- |      Return the Integral closest to x, rounding half toward even.
- |
- |      When an argument is passed, work like built-in round(x, ndigits).
- |
- |  __rpow__(self, value, mod=None, /)
- |      Return pow(value, self, mod).
- |
- |  __rsub__(self, value, /)
- |      Return value-self.
- |
- |  __rtruediv__(self, value, /)
- |      Return value/self.
- |
- |  __sub__(self, value, /)
- |      Return self-value.
- |
- |  __truediv__(self, value, /)
- |      Return self/value.
- |
- |  __trunc__(self, /)
- |      Return the Integral closest to x between 0 and x.
- |
- |  as_integer_ratio(self, /)
- |      Return a pair of integers, whose ratio is exactly equal to the original float.
- |
- |      The ratio is in lowest terms and has a positive denominator.  Raise
- |      OverflowError on infinities and a ValueError on NaNs.
- |
- |      >>> (10.0).as_integer_ratio()
- |      (10, 1)
- |      >>> (0.0).as_integer_ratio()
- |      (0, 1)
- |      >>> (-.25).as_integer_ratio()
- |      (-1, 4)
- |
- |  conjugate(self, /)
- |      Return self, the complex conjugate of any float.
- |
- |  hex(self, /)
- |      Return a hexadecimal representation of a floating-point number.
- |
- |      >>> (-0.1).hex()
- |      '-0x1.999999999999ap-4'
- |      >>> 3.14159.hex()
- |      '0x1.921f9f01b866ep+1'
- |
- |  is_integer(self, /)
- |      Return True if the float is an integer.
- |
- |  ----------------------------------------------------------------------
- |  Class methods defined here:
- |
- |  __getformat__(typestr, /)
- |      You probably don't want to use this function.
- |
- |        typestr
- |          Must be 'double' or 'float'.
- |
- |      It exists mainly to be used in Python's test suite.
- |
- |      This function returns whichever of 'unknown', 'IEEE, big-endian' or
- |      'IEEE, little-endian' best describes the format of floating-point
- |      numbers used by the C type named by typestr.
- |
- |  from_number(number, /)
- |      Convert real number to a floating-point number.
- |
- |  fromhex(string, /)
- |      Create a floating-point number from a hexadecimal string.
- |
- |      >>> float.fromhex('0x1.ffffp10')
- |      2047.984375
- |      >>> float.fromhex('-0x1p-1074')
- |      -5e-324
- |
- |  ----------------------------------------------------------------------
- |  Static methods defined here:
- |
- |  __new__(*args, **kwargs)
- |      Create and return a new object.  See help(type) for accurate signature.
- |
- |  ----------------------------------------------------------------------
- |  Data descriptors defined here:
- |
- |  imag
- |      the imaginary part of a complex number
- |
- |  real
- |      the real part of a complex number
-```
-
 ## sin
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: sin
@@ -1023,7 +835,7 @@ sin(x, /)
 
 ## cos
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: cos
@@ -1041,7 +853,7 @@ cos(x, /)
 
 ## tan
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: tan
@@ -1057,45 +869,9 @@ tan(x, /)
     Return the tangent of x (measured in radians).
 ```
 
-## degrees
-
-[go up](#fpmx Prelude cheatsheet)
-
-```hy
-Name: degrees
-Kind: Reimport from [math]
-Sgnt: degrees(x)
-Info: x in radians is converted to degrees
-```
-
-```hy
-Help on built-in function degrees in module math:
-
-degrees(x, /)
-    Convert angle x from radians to degrees.
-```
-
-## radians
-
-[go up](#fpmx Prelude cheatsheet)
-
-```hy
-Name: radians
-Kind: Reimport from [math]
-Sgnt: radians(x)
-Info: x in degrees is converted to radians
-```
-
-```hy
-Help on built-in function radians in module math:
-
-radians(x, /)
-    Convert angle x from degrees to radians.
-```
-
 ## acos
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: acos
@@ -1115,7 +891,7 @@ acos(x, /)
 
 ## asin
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: asin
@@ -1135,12 +911,12 @@ asin(x, /)
 
 ## atan
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: atan
 Kind: Reimport from [math]
-Sgnt: asin(x)
+Sgnt: atan(x)
 Info: x is in radians, result is between -pi/2 and pi/2
 ```
 
@@ -1155,7 +931,7 @@ atan(x, /)
 
 ## atan2
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: atan2
@@ -1173,9 +949,45 @@ atan2(y, x, /)
     Unlike atan(y/x), the signs of both x and y are considered.
 ```
 
+## to_degrees
+
+[go up](#fpmx-prelude-cheatsheet)
+
+```hy
+Name: to_degrees (= math.degrees)
+Kind: Reimport
+Sgnt: to_degrees(x)
+Info: x in radians is converted to degrees
+```
+
+```hy
+Help on built-in function degrees in module math:
+
+degrees(x, /)
+    Convert angle x from radians to degrees.
+```
+
+## to_radians
+
+[go up](#fpmx-prelude-cheatsheet)
+
+```hy
+Name: to_radians (= math.radians)
+Kind: Reimport
+Sgnt: to_radians(x)
+Info: x in degrees is converted to radians
+```
+
+```hy
+Help on built-in function radians in module math:
+
+radians(x, /)
+    Convert angle x from degrees to radians.
+```
+
 ## choice
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: choice
@@ -1193,7 +1005,7 @@ choice(seq) method of random.Random instance
 
 ## rand_int
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: rand_int (= random.randint)
@@ -1211,7 +1023,7 @@ randint(a, b) method of random.Random instance
 
 ## rand_float
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: rand_float (= random.uniform)
@@ -1234,7 +1046,7 @@ uniform(a, b) method of random.Random instance
 
 ## rand01
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: rand01 (= random.random)
@@ -1252,7 +1064,7 @@ random() method of random.Random instance
 
 ## sums
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: sums
@@ -1270,7 +1082,7 @@ sums(seq, acc=EMPTY)
 
 ## lsums
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lsums
@@ -1288,7 +1100,7 @@ lsums(seq, acc=EMPTY)
 
 ## product
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: product (= math.prod)
@@ -1312,7 +1124,7 @@ prod(iterable, /, *, start=1)
 
 ## minus
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: minus
@@ -1329,7 +1141,7 @@ minus(x, y)
 
 ## neg
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: neg
@@ -1347,7 +1159,7 @@ neg(a, /)
 
 ## mod
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: mod
@@ -1365,7 +1177,7 @@ mod(a, b, /)
 
 ## matmul
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: matmul
@@ -1382,7 +1194,7 @@ matmul(a, b, /)
 
 ## div
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: div (= operator.truediv)
@@ -1399,7 +1211,7 @@ truediv(a, b, /)
 
 ## and_
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: and_
@@ -1416,7 +1228,7 @@ and_(a, b, /)
 
 ## or_
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: or_
@@ -1433,7 +1245,7 @@ or_(a, b, /)
 
 ## not_
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: not_
@@ -1450,7 +1262,7 @@ not_(a, /)
 
 ## is_
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: is_
@@ -1467,7 +1279,7 @@ is_(a, b, /)
 
 ## xor
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: xor
@@ -1483,7 +1295,7 @@ xor(a, b, /)
 
 ## eq
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: eq
@@ -1500,7 +1312,7 @@ eq(a, b, /)
 
 ## neq
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: neq (= operator.ne)
@@ -1517,7 +1329,7 @@ ne(a, b, /)
 
 ## gt
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: gt
@@ -1534,7 +1346,7 @@ gt(a, b, /)
 
 ## lt
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lt
@@ -1551,7 +1363,7 @@ lt(a, b, /)
 
 ## geq
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: geq (= operator.ge)
@@ -1568,7 +1380,7 @@ ge(a, b, /)
 
 ## leq
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: leq (= operator.le)
@@ -1585,7 +1397,7 @@ le(a, b, /)
 
 ## gt0
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: gt0
@@ -1603,7 +1415,7 @@ gt0(x)
 
 ## geq0
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: geq0
@@ -1621,7 +1433,7 @@ geq0(x)
 
 ## lt0
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lt0
@@ -1639,7 +1451,7 @@ lt0(x)
 
 ## leq0
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: leq0
@@ -1657,7 +1469,7 @@ leq0(x)
 
 ## mul
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: mul
@@ -1676,7 +1488,7 @@ mul(*args)
 
 ## smul
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: smul
@@ -1696,7 +1508,7 @@ smul(*args)
 
 ## lmul
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lmul
@@ -1716,7 +1528,7 @@ lmul(*args)
 
 ## plus
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: plus
@@ -1735,7 +1547,7 @@ plus(*args)
 
 ## sconcat
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: sconcat
@@ -1755,7 +1567,7 @@ sconcat(*args)
 
 ## strlen
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: strlen
@@ -1773,7 +1585,7 @@ strlen(text)
 
 ## str_join
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: str_join
@@ -1791,7 +1603,7 @@ str_join(ss, sep='')
 
 ## enlengthen
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: enlengthen
@@ -1820,7 +1632,7 @@ enlengthen(
 
 ## re_sub
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: re_sub (= re.sub)
@@ -1842,7 +1654,7 @@ sub(pattern, repl, string, count=0, flags=0)
 
 ## re_split
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: re_split (= re.split)
@@ -1865,7 +1677,7 @@ split(pattern, string, maxsplit=0, flags=0)
 
 ## re_find
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: re_find
@@ -1884,7 +1696,7 @@ re_find(regex, s, flags=0)
 
 ## re_test
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: re_test
@@ -1902,7 +1714,7 @@ re_test(regex, s, flags=0)
 
 ## re_all
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: re_all
@@ -1920,7 +1732,7 @@ re_all(regex, s, flags=0)
 
 ## assoc
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: assoc
@@ -1939,7 +1751,7 @@ assoc(coll, *kvs, **kwargs)
 
 ## nth
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: nth
@@ -1957,7 +1769,7 @@ nth(n, seq)
 
 ## first
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: first
@@ -1975,7 +1787,7 @@ first(seq)
 
 ## second
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: second
@@ -1993,7 +1805,7 @@ second(seq)
 
 ## third
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: third
@@ -2009,7 +1821,7 @@ third(seq)
 
 ## fourth
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: fourth
@@ -2025,7 +1837,7 @@ fourth(seq)
 
 ## fifth
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: fifth
@@ -2041,7 +1853,7 @@ fifth(seq)
 
 ## beforelast
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: beforelast
@@ -2057,7 +1869,7 @@ beforelast(seq)
 
 ## last
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: last
@@ -2075,7 +1887,7 @@ last(seq)
 
 ## ncut
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: ncut
@@ -2084,7 +1896,7 @@ Kind: Macro from [fpmx/hyrule]
 
 ## rest
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: rest
@@ -2102,7 +1914,7 @@ rest(seq)
 
 ## butlast
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: butlast
@@ -2120,7 +1932,7 @@ butlast(seq)
 
 ## drop
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: drop
@@ -2138,7 +1950,7 @@ drop(n, seq)
 
 ## take
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: take
@@ -2156,7 +1968,7 @@ take(n, seq)
 
 ## pick
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: pick
@@ -2176,7 +1988,7 @@ pick(ns, seq)
 
 ## pluck
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: pluck
@@ -2194,7 +2006,7 @@ pluck(key, mappings)
 
 ## lpluck
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lpluck
@@ -2211,7 +2023,7 @@ lpluck(key, mappings)
 
 ## pluck_attr
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: pluck_attr
@@ -2229,7 +2041,7 @@ pluck_attr(attr, objects)
 
 ## lpluck_attr
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lpluck_attr
@@ -2247,7 +2059,7 @@ lpluck_attr(attr, objects)
 
 ## pluckm
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: pluckm
@@ -2258,7 +2070,7 @@ Info: accepts fpmx-style .arg syntax
 
 ## lpluckm
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lpluckm
@@ -2268,7 +2080,7 @@ Info: list version of pluckm
 
 ## getattrm
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: getattrm
@@ -2279,7 +2091,7 @@ Info: accepts fpmx-style .attr syntax
 
 ## mask_sel
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: mask_sel (= itertools.compress)
@@ -2318,7 +2130,7 @@ class compress(builtins.object)
 
 ## lmask_sel
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lmask_sel
@@ -2335,7 +2147,7 @@ lmask_sel(data, selectors)
 
 ## mask2idxs
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: mask2idxs
@@ -2353,7 +2165,7 @@ mask2idxs(mask)
 
 ## idxs2mask
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: idxs2mask
@@ -2372,7 +2184,7 @@ idxs2mask(idxs, bools=False)
 
 ## List
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: List
@@ -2388,7 +2200,7 @@ List = typing.List
 
 ## Tuple
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: Tuple
@@ -2412,7 +2224,7 @@ Tuple = typing.Tuple
 
 ## Dict
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: Dict
@@ -2428,7 +2240,7 @@ Dict = typing.Dict
 
 ## Union
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: Union
@@ -2503,7 +2315,7 @@ class Union(builtins.object)
 
 ## TypedDict
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: TypedDict
@@ -2572,7 +2384,7 @@ TypedDict(typename, fields=<sentinel>, /, *, total=True)
 
 ## NamedTuple
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: NamedTuple
@@ -2605,7 +2417,7 @@ NamedTuple(typename, fields=<sentinel>, /, **kwargs)
 
 ## Optional
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: Optional
@@ -2621,7 +2433,7 @@ Optional = typing.Optional
 
 ## Generator
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: Generator
@@ -2637,7 +2449,7 @@ Generator = typing.Generator
 
 ## Any
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: Any
@@ -2677,7 +2489,7 @@ class Any(builtins.object)
 
 ## Callable
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: Callable
@@ -2704,7 +2516,7 @@ Callable = typing.Callable
 
 ## Literal
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: Literal
@@ -2738,7 +2550,7 @@ Literal = typing.Literal
 
 ## Type
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: Type
@@ -2774,7 +2586,7 @@ Type = typing.Type
 
 ## TypeVar
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: TypeVar
@@ -2881,7 +2693,7 @@ class TypeVar(builtins.object)
 
 ## Generic
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: Generic
@@ -2933,7 +2745,7 @@ class Generic(builtins.object)
 
 ## Enum
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: Enum
@@ -3039,7 +2851,7 @@ class Enum(builtins.object)
 
 ## number
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: number
@@ -3049,7 +2861,7 @@ Info: simply Union(int, float)
 
 ## dataclass
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: dataclass
@@ -3090,7 +2902,7 @@ dataclass(
 
 ## upd_field
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: upd_field (= dataclasses.replace)
@@ -3118,7 +2930,7 @@ replace(obj, /, **changes)
 
 ## dc_field
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: dc_field (= dataclasses.field)
@@ -3131,14 +2943,14 @@ Help on function field in module dataclasses:
 
 field(
     *,
-    default=<dataclasses._MISSING_TYPE object at 0x000001F213B15010>,
-    default_factory=<dataclasses._MISSING_TYPE object at 0x000001F213B15010>,
+    default=<dataclasses._MISSING_TYPE object at 0x0000019F29CD5010>,
+    default_factory=<dataclasses._MISSING_TYPE object at 0x0000019F29CD5010>,
     init=True,
     repr=True,
     hash=None,
     compare=True,
     metadata=None,
-    kw_only=<dataclasses._MISSING_TYPE object at 0x000001F213B15010>,
+    kw_only=<dataclasses._MISSING_TYPE object at 0x0000019F29CD5010>,
     doc=None
 )
     Return an object to identify dataclass fields.
@@ -3159,7 +2971,7 @@ field(
 
 ## of
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: of
@@ -3167,9 +2979,9 @@ Kind: Macro from [fpmx/hyrule]
 Info: example: (of List int) which is equiv to py-code: List[int]
 ```
 
-## Annotator2
+## <a id="Annotator2"></a>def::
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: def::
@@ -3177,9 +2989,9 @@ Kind: Macro from [fpmx]
 Info: define func with Haskell-style signature; example: (def:: int -> int => float fdivide [x y] (/ x y))
 ```
 
-## Annotator1
+## <a id="Annotator1"></a>f::
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: f::
@@ -3189,7 +3001,7 @@ Info: example: (f:: int -> int => (of Tuple int str)) will produce: Callable[[in
 
 ## path_existsQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: path_existsQ (= os.path.exists)
@@ -3207,7 +3019,7 @@ _path_exists(path)
 
 ## fileQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: fileQ (= os.path.isfile)
@@ -3224,7 +3036,7 @@ _path_isfile(path)
 
 ## dirQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: dirQ (= os.path.isdir)
@@ -3241,7 +3053,7 @@ _path_isdir(s)
 
 ## read_file
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: read_file
@@ -3263,7 +3075,7 @@ read_file(
 
 ## write_to_file
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: write_to_file
@@ -3296,7 +3108,7 @@ write_to_file(
 
 ## range_
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: range_
@@ -3314,7 +3126,7 @@ range_(start, end=None, step=1)
 
 ## lrange_
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lrange_
@@ -3333,7 +3145,7 @@ lrange_(start, end, step=1)
 
 ## inf_range
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: inf_range (= itertools.count)
@@ -3380,7 +3192,7 @@ class count(builtins.object)
 
 ## cycle
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: cycle
@@ -3417,7 +3229,7 @@ class cycle(builtins.object)
 
 ## lcycle
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lcycle
@@ -3435,7 +3247,7 @@ lcycle(p, n)
 
 ## repeat
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: repeat
@@ -3478,7 +3290,7 @@ class repeat(builtins.object)
 
 ## lrepeat
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lrepeat
@@ -3496,7 +3308,7 @@ lrepeat(elem, n)
 
 ## pairwise
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: pairwise
@@ -3514,7 +3326,7 @@ pairwise(seq)
 
 ## with_prev
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: with_prev
@@ -3532,7 +3344,7 @@ with_prev(seq, fill=None)
 
 ## with_next
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: with_next
@@ -3550,7 +3362,7 @@ with_next(seq, fill=None)
 
 ## islice
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: islice
@@ -3593,7 +3405,7 @@ class islice(builtins.object)
 
 ## lislice
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lislice
@@ -3610,7 +3422,7 @@ lislice(*kwargs)
 
 ## cat
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: cat
@@ -3628,7 +3440,7 @@ from_iterable(iterable, /) class method of itertools.chain
 
 ## lcat
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lcat
@@ -3646,7 +3458,7 @@ lcat(seqs)
 
 ## concat
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: concat (= itertools.chain)
@@ -3695,7 +3507,7 @@ class chain(builtins.object)
 
 ## lconcat
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lconcat
@@ -3713,7 +3525,7 @@ lconcat(*seqs)
 
 ## mapcat
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: mapcat
@@ -3731,7 +3543,7 @@ mapcat(f, *seqs)
 
 ## lmapcat
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lmapcat
@@ -3749,7 +3561,7 @@ lmapcat(f, *seqs)
 
 ## lreversed
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lreversed
@@ -3766,7 +3578,7 @@ lreversed(sequence)
 
 ## lfilter
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lfilter
@@ -3785,7 +3597,7 @@ lfilter(pred, seq)
 
 ## fltr1st
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: fltr1st
@@ -3803,7 +3615,7 @@ fltr1st(function, iterable)
 
 ## reject
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: reject (= funcy.remove)
@@ -3821,7 +3633,7 @@ remove(pred, seq)
 
 ## lreject
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lreject (= funcy.lremove)
@@ -3839,7 +3651,7 @@ lremove(pred, seq)
 
 ## without
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: without
@@ -3857,7 +3669,7 @@ without(items, seq)
 
 ## lwithout
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lwithout
@@ -3875,7 +3687,7 @@ lwithout(items, seq)
 
 ## takewhile
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: takewhile
@@ -3894,7 +3706,7 @@ takewhile(pred, seq=EMPTY)
 
 ## dropwhile
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: dropwhile
@@ -3913,7 +3725,7 @@ dropwhile(pred, seq=EMPTY)
 
 ## filter_split
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: filter_split (= funcy.split)
@@ -3931,7 +3743,7 @@ split(pred, seq)
 
 ## lfilter_split
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lfilter_split (= funcy.lsplit)
@@ -3950,7 +3762,7 @@ lsplit(pred, seq)
 
 ## flatten
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: flatten
@@ -3968,7 +3780,7 @@ flatten(coll)
 
 ## bisect_at
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: bisect_at (= funcy.split_at)
@@ -3987,7 +3799,7 @@ split_at(n, seq)
 
 ## lbisect_at
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lbisect_at
@@ -4007,7 +3819,7 @@ lbisect_at(n, seq)
 
 ## bisect_by
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: bisect_by (= funcy.split_by)
@@ -4026,7 +3838,7 @@ split_by(pred, seq)
 
 ## lbisect_by
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lbisect_by (= funcy.lsplit_by)
@@ -4045,7 +3857,7 @@ lsplit_by(pred, seq)
 
 ## partition
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: partition
@@ -4066,7 +3878,7 @@ partition(n, seq, *, step=None, tail=False)
 
 ## lpartition
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lpartition
@@ -4087,7 +3899,7 @@ lpartition(n, seq, *, step=None, tail=False)
 
 ## partition_by
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: partition_by
@@ -4105,7 +3917,7 @@ partition_by(f, seq)
 
 ## lpartition_by
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lpartition_by
@@ -4123,7 +3935,7 @@ lpartition_by(f, seq)
 
 ## group_by
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: group_by
@@ -4141,7 +3953,7 @@ group_by(f, seq)
 
 ## lmulticut_by
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lmulticut_by
@@ -4172,7 +3984,7 @@ lmulticut_by(pred, seq: list, keep_border=True, merge_border=False) -> List[list
 
 ## case
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: case
@@ -4182,7 +3994,7 @@ Sgnt: (case 10 10 True 20 False else None)
 
 ## unless
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: unless
@@ -4191,7 +4003,7 @@ Kind: Macro from [fpmx/hyrule]
 
 ## lif
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lif
@@ -4200,7 +4012,7 @@ Kind: Macro from [fpmx/hyrule]
 
 ## branch
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: branch
@@ -4209,7 +4021,7 @@ Kind: Macro from [fpmx/hyrule]
 
 ## fm
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: fm
@@ -4218,9 +4030,9 @@ Sgnt: (fm (* it 3))
 Info: anonymous function that accepts args in form of 'it' or '%1', '%2', ... '%9'
 ```
 
-## LambdaWithAppl
+## <a id="LambdaWithAppl"></a>f>
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: f>
@@ -4231,7 +4043,7 @@ Info: anonymous function with fm syntax, immediately applicates args
 
 ## mapm
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: mapm
@@ -4241,7 +4053,7 @@ Info: same as map, but expects fm-syntax for func
 
 ## lmapm
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lmapm
@@ -4251,7 +4063,7 @@ Info: same as lmap, but expects fm-syntax for func
 
 ## filterm
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: filterm
@@ -4262,7 +4074,7 @@ Info: same as filter, but expects fm-syntax for func
 
 ## lfilterm
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lfilterm
@@ -4273,7 +4085,7 @@ Info: list version of lfilterm
 
 ## lzip
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lzip
@@ -4290,7 +4102,7 @@ lzip(*iterables)
 
 ## lmap
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lmap
@@ -4309,7 +4121,7 @@ lmap(f, *seqs)
 
 ## starmap
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: starmap
@@ -4345,7 +4157,7 @@ class starmap(builtins.object)
 
 ## lstarmap
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lstarmap
@@ -4363,7 +4175,7 @@ lstarmap(function, iterable)
 
 ## reduce
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: reduce
@@ -4388,7 +4200,7 @@ reduce(function, iterable, /, initial=<unrepresentable>)
 
 ## reductions
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: reductions
@@ -4406,7 +4218,7 @@ reductions(f, seq, acc=EMPTY)
 
 ## lreductions
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lreductions
@@ -4424,7 +4236,7 @@ lreductions(f, seq, acc=EMPTY)
 
 ## identity
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: identity
@@ -4441,7 +4253,7 @@ identity(x)
 
 ## constantly
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: constantly
@@ -4458,7 +4270,7 @@ constantly(value)
 
 ## compose
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: compose
@@ -4476,7 +4288,7 @@ compose(*fs)
 
 ## rcompose
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: rcompose
@@ -4494,7 +4306,7 @@ rcompose(*fs)
 
 ## ljuxt
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: ljuxt
@@ -4513,7 +4325,7 @@ ljuxt(*fs)
 
 ## nested
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: nested
@@ -4531,7 +4343,7 @@ nested(n, f)
 
 ## apply_n
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: apply_n
@@ -4553,7 +4365,7 @@ apply_n(n, f, *args, **kwargs)
 
 ## partial
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: partial
@@ -4626,7 +4438,7 @@ class partial(builtins.object)
 
 ## rpartial
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: rpartial
@@ -4644,7 +4456,7 @@ rpartial(func, *args, **kwargs)
 
 ## flip
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: flip
@@ -4662,7 +4474,7 @@ flip(f, a, b)
 
 ## pflip
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: pflip
@@ -4681,7 +4493,7 @@ pflip(f, a)
 
 ## do_n
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: do_n
@@ -4692,7 +4504,7 @@ Info: expands to ~ (do body body body ...)
 
 ## list_n
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: list_n
@@ -4700,36 +4512,36 @@ Kind: Macro from [fpmx/hyrule]
 Sgnt: (list_n n #* body) -> List
 ```
 
-## hyruleThreading1
+## <a id="hyruleThreading1"></a>->
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: ->
 Kind: Macro from [fpmx/hyrule]
 ```
 
-## hyruleThreading2
+## <a id="hyruleThreading2"></a>->>
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: ->>
 Kind: Macro from [fpmx/hyrule]
 ```
 
-## hyruleThreading3
+## <a id="hyruleThreading3"></a>as->
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: as->
 Kind: Macro from [fpmx/hyrule]
 ```
 
-## hyruleThreading4
+## <a id="hyruleThreading4"></a>doto
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: doto
@@ -4737,9 +4549,9 @@ Kind: Macro from [fpmx/hyrule]
 Info: mutating
 ```
 
-## FPMXThreading1
+## <a id="FPMXThreading1"></a>=>
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: =>
@@ -4747,9 +4559,9 @@ Kind: Macro from [fpmx]
 Info: unification of dot-macro and ->
 ```
 
-## FPMXThreading2
+## <a id="FPMXThreading2"></a>=>>
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: =>>
@@ -4757,9 +4569,9 @@ Kind: Macro from [fpmx]
 Info: unification of dot-macro and ->>
 ```
 
-## PipeOfPartials
+## <a id="PipeOfPartials"></a>p:
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: p:
@@ -4769,7 +4581,7 @@ Info: aplicator, pipe of partials
 
 ## fnot
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: fnot
@@ -4787,7 +4599,7 @@ fnot(f, *args, **kwargs)
 
 ## eq_any
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: eq_any
@@ -4805,7 +4617,7 @@ eq_any(x, values)
 
 ## on
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: on
@@ -4824,7 +4636,7 @@ on(f, check, x, y)
 
 ## all_fs
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: all_fs
@@ -4842,7 +4654,7 @@ all_fs(fs, *args, **kwargs)
 
 ## any_fs
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: any_fs
@@ -4860,7 +4672,7 @@ any_fs(fs, *args, **kwargs)
 
 ## get_
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: get_
@@ -4881,7 +4693,7 @@ get_(seq, *ns)
 
 ## nth_
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: nth_
@@ -4901,7 +4713,7 @@ nth_(n, seq)
 
 ## slice_
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: slice_
@@ -4921,7 +4733,7 @@ slice_(start, end, step=None)
 
 ## cut_
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: cut_
@@ -4940,7 +4752,7 @@ cut_(seq, start, end, step=None)
 
 ## cur_time
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: cur_time (= time.time)
@@ -4961,7 +4773,7 @@ time()
 
 ## dt_print
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: dt_print
@@ -4985,7 +4797,7 @@ dt_print(*args, fresh_run=False, last_T=[None])
 
 ## timing
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: timing
@@ -4996,7 +4808,7 @@ Info: returns time (in seconds) and result of execution of (fn [] expr1 expr2 ..
 
 ## assertm
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: assertm
@@ -5007,7 +4819,7 @@ Info: tests if (op arg1 arg2), for example (= 1 1)
 
 ## gives_error_typeQ
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: gives_error_typeQ
@@ -5017,7 +4829,7 @@ Info: example: (assertm gives_error_typeQ (get [1] 2) IndexError)
 
 ## pprint
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: pprint
@@ -5044,7 +4856,7 @@ pprint(
 
 ## lprint
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: lprint
@@ -5063,7 +4875,7 @@ lprint(seq, sep=None)
 
 ## comment
 
-[go up](#fpmx Prelude cheatsheet)
+[go up](#fpmx-prelude-cheatsheet)
 
 ```hy
 Name: comment

@@ -11,29 +11,29 @@ fpmx implements:
 * Monad Transformers:
   * [WriterMaybe](#WriterMaybe)
 
-Monads and transformers are implemented in two variants with the same interface and namings:
+Monads and transformers are implemented in two variants with the same interface and naming:
 - *normal*
 - *strict* — compatible with pydantic typecheck (thus importing monads also imports pydantic)
-> The reason both variants exist is due to pydantic requiring extra time to load (~150 ms on 2025-year laptop)
+> The reason both variants exist is that pydantic requires extra time to load (~150 ms on a 2025 laptop)
 
 ## Note on monad implementation and user API
 
-With regard to monad implementation fpmx places code clarity over math correctness.
+With regard to monad implementation, fpmx places code clarity over math correctness.
 
-This entails following design decisions:
-* `fmap`, `bind` and similar are implemented as a stand-alone functions rather than methods,
-  with each monad having unique function name (`fmapM` for `Maybe`, `fmapR` for `Result`, etc.).
-* Unwrapper functions like `unwrapJ` (for `Just`) are used instead of attribute access like `monad.value`
+This entails the following design decisions:
+* `fmap`, `bind` and similar are implemented as stand-alone functions rather than methods,
+  with each monad having a unique function name (`fmapM` for `Maybe`, `fmapR` for `Result`, etc.).
+* Unwrapper functions like `unwrapJ` (for `Just`) are used instead of attribute access like `monad.value`.
 * Instead of implementing `fmap2`, `fmap3` and similar, all `fmap`s and `bind`s are variadic;
-  user API of `fmap`/`bind` is of form `(fmap m1 f m2 m3 ...)` to be composable via threading macro `->` 
-* Most functions perform type-check internally — they will throw errors
-  when incorrect monad/transformer is provided
+  user API of `fmap`/`bind` is of the form `(fmap m1 f m2 m3 ...)` to be composable via threading macro `->` 
+* Most functions perform a type-check internally — they will throw errors
+  when an incorrect monad/transformer is provided
 * Transformers are NOT compositions of their underlying monads.
-  For example, `WriterMaybe` is a self-contained object, rather than a 'sum' of `Writer` and `Maybe` monad.
-  This is why transformer's `fmap` and `bind` has deviation from their canonical implementation
+  For example, `WriterMaybe` is a self-contained object, rather than a 'sum' of `Writer` and `Maybe` monads.
+  This is why the transformer's `fmap` and `bind` have a deviation from their canonical implementation
   (see their API below).
 
-This way you cannot for example `fmapM` or `unwrapJ` on Result monad, thus enforcing type correctness.
+This way you cannot, for example, `fmapM` or `unwrapJ` on a Result monad, thus enforcing type correctness.
 
 
 <!-- __________________________________________________________________________/ }}}1 -->
@@ -41,7 +41,7 @@ This way you cannot for example `fmapM` or `unwrapJ` on Result monad, thus enfor
 
 ## Import
 
-How to loadmonads:
+How to load monads:
 ```hy
 
 ; via loader:
@@ -76,7 +76,7 @@ How to loadmonads:
 
 ## Maybe
 
-Maybe monad can contain eather `(Just value)` or `Nothing`.
+The Maybe monad can contain either `(Just value)` or `Nothing`.
 
 Notice that `Just` and `Nothing` are functions, not classes.
 
@@ -86,16 +86,16 @@ Maybe       ; class
 (Just 3)    ; create Just 3
 Nothing     ; create Nothing
 
-(justQ    m) ; check if object m is Just    (will give error if used not on Maybe type)
-(nothingQ m) ; check if object m is Nothing (will give error if used not on Maybe type)
+(justQ    m) ; check if object m is Just    (will give an error if not used on a Maybe type)
+(nothingQ m) ; check if object m is Nothing (will give an error if not used on a Maybe type)
 
 (fmapM m0 pureF m1 m2 ...)    ; Apply pure function to values stored in Just
-                              ; or return Nothing if any of monad is Nothing.
+                              ; or return Nothing if any of the monads is Nothing.
                               ;
-                              ; It is user's responsibility to ensure pureF is indeed pure
+                              ; It is the user's responsibility to ensure pureF is indeed pure
 
-(bindM m0 monadicF m1 m2 ...) ; Apply function of signagure :: val0 -> val1 -> ... -> Maybe
-                              ; to values stored in Just or return Nothing if any of mi is Nothing
+(bindM m0 monadicF m1 m2 ...) ; Apply function of signature :: val0 -> val1 -> ... -> Maybe
+                              ; to values stored in Just or return Nothing if any of the mi is Nothing
 
 (unwrapJ    m)          ; returns contained Just value or throws error when not Just
 (unwrapJ_or m default)  ; returns contained Just value or falls back to default
@@ -126,7 +126,7 @@ Annotations:
 
 ## Result
 
-Result monad can contain eather `(Success value)` or `(Failure value)` .
+The Result monad can contain either `(Success value)` or `(Failure value)`.
 
 Notice that `Success` and `Failure` are functions, not classes.
 
@@ -136,16 +136,16 @@ Result          ; class
 (Success 3)     ; create Success 3
 (Failure "err") ; create Failure "err"
 
-(successQ m) ; check if object m is Success (will give error if used not on Result type)
-(failureQ m) ; check if object m is Failure (will give error if used not on Result type)
+(successQ m) ; check if object m is Success (will give an error if not used on a Result type)
+(failureQ m) ; check if object m is Failure (will give an error if not used on a Result type)
 
 (fmapR m0 pureF m1 m2 ...)    ; Apply pure function to values stored in Success
-                              ; or return first encountered Failure.
+                              ; or return the first encountered Failure.
                               ;
-                              ; It is user's responsibility to ensure pureF is indeed pure
+                              ; It is the user's responsibility to ensure pureF is indeed pure
 
-(bindR m0 monadicF m1 m2 ...) ; Apply function of signagure :: val0 -> val1 -> ... -> Result
-                              ; to values stored in Success or return first encountered Failure
+(bindR m0 monadicF m1 m2 ...) ; Apply function of signature :: val0 -> val1 -> ... -> Result
+                              ; to values stored in Success or return the first encountered Failure
 
 (unwrapS    m)          ; returns contained Success value or throws error when not Success
 (unwrapS_or m default)  ; returns contained Success value or falls back to default
@@ -178,9 +178,9 @@ Annotations:
 
 ## WriterMaybe
 
-WriterMaybe transformer can contain eather `(WJust value log_)` or `(WNothing log_)`.
+The WriterMaybe transformer can contain either `(WJust value log_)` or `(WNothing log_)`.
 Where `log_` has to be of `list` type.
-> `log_` has `_` at the end to avoid collision with `fpmx.prelude.log` — logarythm function
+> `log_` has `_` at the end to avoid collision with `fpmx.prelude.log` — logarithm function
 
 Notice that `WJust` and `WNothing` are functions, not classes.
 
@@ -190,8 +190,8 @@ WriterMaybe        ; class
 (WJust 3 [])       ; create WJust with value 3 and empty log
 (WNothing ["err"]) ; create WNothing with log ["err"]
 
-(wJustQ    t) ; check if object t is WJust    (will give error if used not on WriterMaybe type)
-(wNothingQ t) ; check if object t is WNothing (will give error if used not on WriterMaybe type)
+(wJustQ    t) ; check if object t is WJust    (will give an error if not used on a WriterMaybe type)
+(wNothingQ t) ; check if object t is WNothing (will give an error if not used on a WriterMaybe type)
 
 (askWM  t)       ; returns log_ of t
 (tellWM t log_)  ; adds log_ to existing log_ of t
@@ -205,9 +205,9 @@ WriterMaybe        ; class
                                ;    append logs: t0, ti
                                ; 3) When all ti are WJust, append logs: t0, t1, t2, ...
                                ;
-                               ; It is user's responsibility to ensure pureF is indeed pure
+                               ; It is the user's responsibility to ensure pureF is indeed pure
 
-(bindWM t0 monadicF t1 t2 ...) ; Apply function of signagure :: val0 -> val1 -> ... -> WriterMaybe
+(bindWM t0 monadicF t1 t2 ...) ; Apply function of signature :: val0 -> val1 -> ... -> WriterMaybe
                                ; to values stored in WJust.
                                ; Or return WNothing if WNothing is encountered.
                                ;
@@ -217,8 +217,8 @@ WriterMaybe        ; class
                                ;    append logs: t0, ti
                                ; 3) When all ti are WJust, append logs: t0, t1, t2, ..., log_from_monadicF
                                ;
-                               ; When result of monadicF is WNothing, it does NOT change
-                               ; logs append logic stated above.
+                               ; When the result of monadicF is WNothing, it does NOT change
+                               ; the log-append logic stated above.
 
 (unwrapWJ    m)          ; returns #(value log_) for WJust (throws error when not WJust)
 (unwrapWJ_or m default)  ; returns #(value log_) for WJust or #(default log_) for WNothing

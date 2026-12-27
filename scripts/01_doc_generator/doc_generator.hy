@@ -602,9 +602,9 @@
                 (sconcat ":: " fentity.signature " :: " fentity.descr)))
         (setv target_link
             (if (in fentity.name $ASCII_NAMES_TABLE)
-                 (sconcat "#" (get $ASCII_NAMES_TABLE fentity.name 1))
-                 (sconcat "#" fentity.name)))
-        (return f"<span title=\"{tooltip}\">[`{title}`]({target_link})</span>"))
+                 (get $ASCII_NAMES_TABLE fentity.name)
+                 fentity.name))
+        (return f"<span title=\"{tooltip}\">[`{title}`](#{target_link})</span>"))
 
 ; _____________________________________________________________________________/ }}}1
 ; assembly ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
@@ -619,7 +619,6 @@
             (sconcat $MD_TABLE_HEADER "\n")))
 
 ; _____________________________________________________________________________/ }}}1
-
 
 ; MD blocks (each block consists of: ¹ ##title, ² short-card, ³ help-string):
 ; helpers ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
@@ -641,7 +640,7 @@
         ;
         (setv title
             (if (in fentity.name $ASCII_NAMES_TABLE)
-                 (sconcat "## " (get $ASCII_NAMES_TABLE fentity.name 0))
+                 (sconcat "## <a id=\"" (get $ASCII_NAMES_TABLE fentity.name) f"\"></a>{fentity.name}")
                  (sconcat "## " fentity.name)))
         ;
         (setv card (fentity2card fentity))
@@ -713,7 +712,7 @@
 
 ; _____________________________________________________________________________/ }}}1
 
-; Run:
+; Run (from /fpmx dir):
 ; CONST STRs (for md table) ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
 
     (setv $MD_TABLE_HEADER
@@ -723,7 +722,7 @@
 
     (setv $HEADER1 "fpmx Prelude cheatsheet")
     (setv $HEADER2 "Detailed descriptions")
-    (setv $BACKLINK f"[go up](#{$HEADER1})")
+    (setv $BACKLINK f"[go up](#fpmx-prelude-cheatsheet)")
 
 ; _____________________________________________________________________________/ }}}1
 ; GLOB VARS  (for md table) ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
@@ -731,35 +730,31 @@
     ; for this functions help-card will not be printed
     ; (like because for StrictNumber it will give help on Union, which is useless)
     (setv $SUPPRESS_HELP
-        [ "listQ" "tupleQ" "setQ" "iteratorQ" "iterableQ" "number"])
-            ; "StrictNumber" "validateF" "Result" "Maybe" "Nothing"
+        [ "listQ" "tupleQ" "setQ" "iteratorQ" "iterableQ" "number" "pi"])
 
     ; typically function named 'partial' should be layed out in
     ; the doc under 'partial' header;
     ; but for macro '->' md-format of links fails, so need to
     ; use headers which md-format will be able to work with
     (setv $ASCII_NAMES_TABLE
-        { ; md header         ; link
-            "->" #("hyruleThreading1" "hyruleThreading1")
-            "->>" #("hyruleThreading2" "hyruleThreading2")
-            "as->" #("hyruleThreading3" "hyruleThreading3")
-            "doto" #("hyruleThreading4" "hyruleThreading4")
-            "=>" #("FPMXThreading1" "FPMXThreading1")
-            "=>>" #("FPMXThreading2" "FPMXThreading2")
-            "f>" #("LambdaWithAppl" "LambdaWithAppl")
-            "p:" #("PipeOfPartials" "PipeOfPartials")
-            "f::" #("Annotator1" "Annotator1")
-            "def::" #("Annotator2" "Annotator2")})
+        {
+            "->" "hyruleThreading1"
+            "->>" "hyruleThreading2"
+            "as->" "hyruleThreading3"
+            "doto" "hyruleThreading4"
+            "=>" "FPMXThreading1"
+            "=>>" "FPMXThreading2"
+            "f>" "LambdaWithAppl"
+            "p:" "PipeOfPartials"
+            "f::" "Annotator1"
+            "def::" "Annotator2"})
 
 ; _____________________________________________________________________________/ }}}1
 
-    ; script is supposed to be run from /fpmx dir
     (setv $SOURCE1 "src/fpmx/prelude/funcs.hy")
     (setv $SOURCE2 "src/fpmx/prelude/__init__macros.hy")
     (setv $TARGET_HY_FILE "docs/01_prelude_cheatsheet_list_view.hy")
     (setv $TARGET_MD_FILE "docs/00_prelude_cheatsheet_table_view.md")
-
-; RUN ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
 
     (setv _code_funcs (read_file $SOURCE1))
     (setv _code_macros (read_file $SOURCE2))
@@ -787,5 +782,3 @@
     (setv _md_blocks (generate_md_blocks _dfgroups))
     (setv _mdtable_final f"# {$HEADER1}\n\n{_cheatsheet_table}\n\n# {$HEADER2}\n\n{_md_blocks}")
     (write_to_file $TARGET_MD_FILE _mdtable_final)
-
-; _____________________________________________________________________________/ }}}1

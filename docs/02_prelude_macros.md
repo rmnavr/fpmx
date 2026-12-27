@@ -1,14 +1,14 @@
 
 <!-- Overview ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
-# full list of fpmx prelude macros
+# Full list of fpmx prelude macros
 
 Reimports of macros from `hyrule` lib:
 * `of`
 * `comment`
 * `ncut`
 * `case`, `unless`, `lif`, `branch`
-* `do_n`, `list_n`,
+* `do_n`, `list_n`
 * `->`, `->>`, `as->`, `doto`
 
 fpmx-native macros:
@@ -24,11 +24,11 @@ This doc focuses only on fpmx-native macros.
 <!-- __________________________________________________________________________/ }}}1 -->
 <!-- Lambdas:           fm, f>, (l)mapm, (l)filterm ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
-# Lambdas macros
+# Lambda macros
 
 `fm`, `f>`, `(l)mapm`, `(l)filterm` — macros for writing lambdas.
 
-All of those macros have the same arguments recognition schema:
+All of those macros have the same argument-recognition schema:
 - either `it` as a solo-argument
 - or `%i` for multi-arguments (from `%1` to `%9`)
 - those 2 approaches cannot be mixed
@@ -50,12 +50,12 @@ All of those macros have the same arguments recognition schema:
 (fm (py "print(it)"))   ; -> (fn [] (py "print(it)"))
 ```
 
-`f>` macro — lambda with immediate application, usefull with threaders (see further):
+`f>` macro — lambda with immediate application, useful with threaders (see further):
 ```hy
 (f> (print it) 3)           ; -> ((fn [it] (print it)) 3)
 (f> (* %1 %2) 3 7)          ; -> ((fn [%1 %2] (* %1 %2)) 3 7)
 
-; use "do" for mutliforms:
+; use "do" for multiforms:
 (f> (do (print it) it) 3)   ; -> ((fn [it] (print it) it) 3)
 ```
 
@@ -87,10 +87,10 @@ Macros in this group consistently use syntax `.attr` for attribute access and `(
 
 ## `=>` and `=>>` — buffed threaders
 
-Macro `=>` (`=>>`) combines functions of `.` and `->` (`=>>`) macros by:
+Macro `=>` (`=>>`) combines functions of `.` and `->` (`->>`) macros by:
 * recognizing **[NEW]** syntax elements ("new" with regard to basic syntax of `->`/`->>`)
-* **[MOD]** of .attr/.mth syntax of `->` (`->>`)
-* **[MOD]** of expected recognition of `f>` macro
+* modifying (**[MOD]**) the .attr/.mth syntax of `->` (`->>`)
+* modifying (**[MOD]**) the expected recognition of `f>` macro
 
 ```hy
 ; - SLOT is position where arg will be placed
@@ -127,11 +127,11 @@ Macro `=>` (`=>>`) combines functions of `.` and `->` (`=>>`) macros by:
 Notice what `=>`/`=>>` modified:
 
 ```hy
-(->> obj (.mth a1 a2))  ; (a1.mth a2 obj), originally not usefull
-(=>> obj (.mth a1 a2))  ; (obj.mth a1 a2), now very usefull
+(->> obj (.mth a1 a2))  ; (a1.mth a2 obj), originally not useful
+(=>> obj (.mth a1 a2))  ; (obj.mth a1 a2), now very useful
 
-(-> 3 (f> (* it 2)))    ; (f> 3 (* it 2)), origanally would give error
-(=> 3 (f> (* it 2)))    ; (f> (* it 2) 3), now very usefull
+(-> 3 (f> (* it 2)))    ; (f> 3 (* it 2)), originally would give error
+(=> 3 (f> (* it 2)))    ; (f> (* it 2) 3), now very useful
 ```
 
 <!-- _____________________________________________________________________/ }}}2 -->
@@ -139,7 +139,7 @@ Notice what `=>`/`=>>` modified:
 
 ## `p:` — pipe of partials
 
-`p:` has syntax similar to `=>>` macro, but does not need to be called immediately.
+`p:` has syntax similar to the `=>>` macro, but does not need to be called immediately.
 > Internally piping is implemented via partial application with
 > [funcy.partial](https://funcy.readthedocs.io/en/stable/funcs.html#partial).
 
@@ -196,7 +196,7 @@ to be able to recognize `(pluckm .attr xs)` syntax for accessing attributes.
 (pluck_attr "attr" cs)
 ```
 
-Macro `getattrm` has single purpose: allow `.attr` syntax for getattr:
+Macro `getattrm` has a single purpose: allow `.attr` syntax for getattr:
 
 ```hy
 (getattrm Point "x")     ; -> (getattr Point "x")
@@ -214,7 +214,7 @@ Macro `getattrm` has single purpose: allow `.attr` syntax for getattr:
 
 ## `f::` — annotator for Callables
 
-`f::` macro is expanded into `Callable` annotation (with args and return types).
+`f::` macro is expanded into a `Callable` annotation (with args and return types).
 One possible usage might be defining interfaces (when functions are used in that role).
 
 ```hy
@@ -225,9 +225,9 @@ One possible usage might be defining interfaces (when functions are used in that
 <!-- _____________________________________________________________________/ }}}2 -->
 <!-- ■ def:: ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{2 -->
 
-## `def::` — Haskellish funciton definition
+## `def::` — Haskellish function definition
 
-Macro `def::` defines functions with Haskellish signature.
+Macro `def::` defines functions with a Haskellish signature.
 
 Basic example:
 ```hy
@@ -251,7 +251,7 @@ Using decorators:
     [decorator1 decorator2] f [a b] (+ a b))
 ```
 
-Full annotations (rely on basic `/`, `*`, `#*` and `#**` hy symbols):
+Full annotations (relying on basic `/`, `*`, `#*` and `#**` hy symbols):
 ```hy
 (def:: int -> int -> / -> int -> * -> int -> #** dict => int
     f [a b / c * d #** kwargs] (+ a b c d))
@@ -291,9 +291,9 @@ assertm(op, arg1, arg2) -> bool | Error
 Checks if `(op arg1 arg2)` returns True and also:
 1. **Prints** source expressions when check fails
 2. Will return:
-   - True when checks is True
-   - False when check is False
-   - Error object when check was not able to be calculated
+   - True when the check is True
+   - False when the check is False
+   - an Error object when the check could not be calculated
 
 ```hy
 (assertm = (+ 1 2) (- 3 10))
@@ -314,7 +314,7 @@ gives_error_typeQ(expr, error_type) -> bool
 ```
 
 Returns True when calculating `expr` produces error of `error_type`.
-Returns False otherwise (eather when `expr` calculates without error, or when error type does not match).
+Returns False otherwise (either when `expr` calculates without error, or when the error type does not match).
 
 Examples:
 ```hy
