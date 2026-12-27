@@ -9,8 +9,8 @@
                       fm f> mapm lmapm filterm lfilterm
                       => =>> p:
                       pluckm lpluckm getattrm
-                      lns &+ &+> l> l>=
                       timing assertm gives_error_typeQ
+                      lns &+ &+> l> l>=
                     ])
 
 ; _____________________________________________________________________________/ }}}1
@@ -514,70 +514,6 @@
 				  (return `(getattr ~iterable ~indx ~default)))))
 
 ; _____________________________________________________________________________/ }}}1
-; lns ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
-
-	(defmacro lns [#* macro_args]
-		;
-		(setv args (list macro_args)) ; for mutations
-		(for [[&i &arg] (enumerate args)]
-			(cond ; Integer/String/Symbol
-				  (or (= (type &arg) hy.models.Integer)  ; 1 -> [1]
-					  (= (type &arg) hy.models.String)	 ; "str" -> ["str"]
-					  (= (type &arg) hy.models.Symbol))  ; vrbl -> [vrbl]
-				  (setv (get args &i) [&arg])
-				  ; .attr -> attr
-				  (_isDottedAttr &arg)
-				  (setv (get args &i) (_extractDottedAttr &arg))
-				  ; (mth> f 1) -> (call "f" 1)
-				  (_isExprWithHeadSymbol &arg "mth>")
-				  (setv (get args &i) `(call ~(str (_extractDottedAttr (get &arg 1)))
-											~@(get &arg (slice 2 None))))
-				  ; (mut> f 1) -> (call_mut "f" 1)
-				  (_isExprWithHeadSymbol &arg "mut>")
-				  (setv (get args &i) `(call_mut ~(str (_extractDottedAttr (get &arg 1)))
-												~@(get &arg (slice 2 None))))))
-		; process (dndr> ...):
-		(setv last_arg (get args (- 1)))
-		(cond (_isExprWithHeadSymbol last_arg "dndr>")
-			 `(->  (. lens ~@(get args (slice 0 (- 1))))
-				  ~(get last_arg (slice 1 None)))
-			  (_isExprWithHeadSymbol last_arg "dndr>>")
-			 `(->> (. lens ~@(get args (slice 0 (- 1))))
-				  ~(get last_arg (slice 1 None)))
-			  True
-			 `(. lens ~@args)))
-
-; _____________________________________________________________________________/ }}}1
-; &+ &+> l> l>= ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
-
-	; compose lens, add setters/getters
-
-	(defmacro &+ [#* macro_args]
-		(setv lenses_ (butlast macro_args))
-		(setv func	 (get macro_args (- 1)))
-	   `(& ~@lenses_ (hy.R.fpmx/prelude/macros.lns ~func)))
-
-	; compose lens, add setters/getters, apply
-
-	(defmacro &+> [#* macro_args]
-		(setv variable (get macro_args 0))
-		(setv lenses   (butlast (rest macro_args)))
-		(setv func	   (get macro_args (- 1)))
-	   `((& ~@lenses (hy.R.fpmx/prelude/macros.lns ~func)) ~variable))
-
-	; construct lens, apply:
-
-	(defmacro l> [#* macro_args]
-		(setv variable	  (get macro_args 0))
-		(setv lenses_args (rest macro_args))
-	   `((hy.R.fpmx/prelude/macros.lns ~@lenses_args) ~variable))
-
-	(defmacro l>= [#* macro_args]
-		(setv variable	  (get macro_args 0))
-		(setv lenses_args (rest macro_args))
-	   `(&= ~variable (hy.R.fpmx/prelude/macros.lns ~@lenses_args)))
-
-; _____________________________________________________________________________/ }}}1
 ; assertm, gives_error_typeQ ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
 
 	(defmacro assertm [op arg1 arg2]
@@ -642,6 +578,72 @@
              (setv outp (f))
              (setv t1 (_time_getter))
              #((- t1 t0) outp)))
+
+; _____________________________________________________________________________/ }}}1
+
+; lenses:
+; lns ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
+
+	(defmacro lns [#* macro_args]
+		;
+		(setv args (list macro_args)) ; for mutations
+		(for [[&i &arg] (enumerate args)]
+			(cond ; Integer/String/Symbol
+				  (or (= (type &arg) hy.models.Integer)  ; 1 -> [1]
+					  (= (type &arg) hy.models.String)	 ; "str" -> ["str"]
+					  (= (type &arg) hy.models.Symbol))  ; vrbl -> [vrbl]
+				  (setv (get args &i) [&arg])
+				  ; .attr -> attr
+				  (_isDottedAttr &arg)
+				  (setv (get args &i) (_extractDottedAttr &arg))
+				  ; (mth> f 1) -> (call "f" 1)
+				  (_isExprWithHeadSymbol &arg "mth>")
+				  (setv (get args &i) `(call ~(str (_extractDottedAttr (get &arg 1)))
+											~@(get &arg (slice 2 None))))
+				  ; (mut> f 1) -> (call_mut "f" 1)
+				  (_isExprWithHeadSymbol &arg "mut>")
+				  (setv (get args &i) `(call_mut ~(str (_extractDottedAttr (get &arg 1)))
+												~@(get &arg (slice 2 None))))))
+		; process (dndr> ...):
+		(setv last_arg (get args (- 1)))
+		(cond (_isExprWithHeadSymbol last_arg "dndr>")
+			 `(->  (. lens ~@(get args (slice 0 (- 1))))
+				  ~(get last_arg (slice 1 None)))
+			  (_isExprWithHeadSymbol last_arg "dndr>>")
+			 `(->> (. lens ~@(get args (slice 0 (- 1))))
+				  ~(get last_arg (slice 1 None)))
+			  True
+			 `(. lens ~@args)))
+
+; _____________________________________________________________________________/ }}}1
+; &+ &+> l> l>= ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
+
+	; compose lens, add setters/getters
+
+	(defmacro &+ [#* macro_args]
+		(setv lenses_ (butlast macro_args))
+		(setv func	 (get macro_args (- 1)))
+	   `(& ~@lenses_ (hy.R.fpmx/prelude/macros.lns ~func)))
+
+	; compose lens, add setters/getters, apply
+
+	(defmacro &+> [#* macro_args]
+		(setv variable (get macro_args 0))
+		(setv lenses   (butlast (rest macro_args)))
+		(setv func	   (get macro_args (- 1)))
+	   `((& ~@lenses (hy.R.fpmx/prelude/macros.lns ~func)) ~variable))
+
+	; construct lens, apply:
+
+	(defmacro l> [#* macro_args]
+		(setv variable	  (get macro_args 0))
+		(setv lenses_args (rest macro_args))
+	   `((hy.R.fpmx/prelude/macros.lns ~@lenses_args) ~variable))
+
+	(defmacro l>= [#* macro_args]
+		(setv variable	  (get macro_args 0))
+		(setv lenses_args (rest macro_args))
+	   `(&= ~variable (hy.R.fpmx/prelude/macros.lns ~@lenses_args)))
 
 ; _____________________________________________________________________________/ }}}1
 

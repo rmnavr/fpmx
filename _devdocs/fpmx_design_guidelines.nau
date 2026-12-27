@@ -1,6 +1,4 @@
 
-// Possible options ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
-
 	What getters return when trying to reach non-existing element?
 
 		- None				// this is what funcy getters usually do
@@ -27,4 +25,3 @@
 		((partial oftypeQ int) "4")
 
 
-// ____________________________________________________________________________/ }}}1

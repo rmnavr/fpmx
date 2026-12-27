@@ -21,12 +21,12 @@
 ; _____________________________________________________________________________/ }}}1
 ; Archive ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
 
-    ;:  #_ "count_occurrences(elem, seq) -> int | rename of list.count method"
-    ;:  (defn count_occurrences [elem seq] (seq.count elem))
+    ;;  #_ "count_occurrences(elem, seq) -> int | rename of list.count method"
+    ;;  (defn count_occurrences [elem seq] (seq.count elem))
 
-    ;:  (import itertools [combinations]) #_ "combinations([1,2,3], 2) = [(1,2), (1,3), (2,3)] |"
-    ;:  #_ " | list version of 'combinations'"
-    ;:  (defn lcombinations [iterable r] (list (combinations iterable r)))
+    ;;  (import itertools [combinations]) #_ "combinations([1,2,3], 2) = [(1,2), (1,3), (2,3)] |"
+    ;;  #_ " | list version of 'combinations'"
+    ;;  (defn lcombinations [iterable r] (list (combinations iterable r)))
 
 ; _____________________________________________________________________________/ }}}1
 

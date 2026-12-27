@@ -2,6 +2,7 @@ ignore:
   "scripts\01_doc_generator\__pycache__"
   "scripts\02_generator_of_fpmx_local\__pycache__"
   "scripts\03_non_strict_monads_codegen\__pycache__"
+  "scripts\04_assembly\__pycache__"
   "scripts\04_pckg_helper\__pycache__"
   "scripts\__pycache__"
   "src\fpmx.egg-info"
@@ -14,7 +15,13 @@ ignore:
 
 store:
   "README.md"                  t
-  "_devdocs"                   4 t o
+  "_devdocs"                   2 t o
+  "scripts\01_doc_generator\doc_generator.wy" t
+  "scripts\02_generator_of_fpmx_local\generator_of_fpmx_local.hy" t
+  "scripts\03_non_strict_monads_codegen\monads_codegen.hy" t
+  "scripts\04_assembly\assembly.hy" t
+  "scripts\01_doc_generator\doc_generator.hy" t
+  "scripts\03_non_strict_monads_codegen\monads_codegen.wy" t
   "_devdocs\_TODO_fpmx.nau"    t
   "setup.py"                   t
   "CHANGELOG.md"               t
@@ -22,23 +29,28 @@ store:
   "_etc"                       t o
   "docs\02_prelude_macros.md"  t
   "src\fpmx\prelude\funcs.hy"  t
+  "src\fpmx\__init__.py"       t
   "src\fpmx\prelude\macros.hy" t
+  "src\fpmx\loader.hy"         t
   "src\fpmx\prelude\from_hyrule.hy" t
-  "src\fpmx\prelude"           t o
   "tests\_wy_source"           t o
-  "docs"                       3 o
+  "docs"                       2 o
   "scripts"                    5 o
   "scripts\01_doc_generator"   o
+  "scripts\01_doc_generator\for_docgen_tests" 2
   "scripts\02_generator_of_fpmx_local" o
   "scripts\03_non_strict_monads_codegen" o
-  "src"                        2 o
+  "scripts\04_assembly"        o
+  "src"                        3 o
   "src\fpmx"                   o
   "src\fpmx\_wy_source"        2 o
   "src\fpmx\_wy_source\monads" o
   "src\fpmx\_wy_source\strict" o
   "src\fpmx\_wy_source\term"   o
-  "src\fpmx\monads"            3 o
-  "src\fpmx\strict"            3 o
-  "src\fpmx\term"              3 o
   "tests"                      4 o
+  "src\fpmx\prelude"           b o
+  "src\fpmx\term"              b o
+  "src\fpmx\monads"            b o
+  "src\fpmx\strict"            b o
+  "src\fpmx\lenses.hy"         b
   "scripts\04_pckg_helper"     b o

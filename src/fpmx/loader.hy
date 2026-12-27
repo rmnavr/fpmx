@@ -6,6 +6,7 @@
                                                     '"maybeM"        '"resultM"        '"writerMaybeT"
                              '"strict_types" '"strict_maybeM" '"strict_resultM" '"strict_writerMaybeT"
                              '"term"])
+        ;
         (setv _unrecognized_options (list (- (set args) (set _all_options))))
         (setv _msg `(+ "fpmx loader didn't recognize following modules: " (str ~_unrecognized_options) "\n\n"
                       "Available modules: " (str ~_all_options)))

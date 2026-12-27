@@ -3,7 +3,6 @@
     (load_fpmx "prelude" "term")
     (import termcolor [colored])
 
-; clrz ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
 
     (assertm eq (clrz ["red"] "Pups")
                (colored "Pups" "red"))
@@ -15,5 +14,3 @@
                (colored "Pups" None None ["reverse"]))
 
     (assertm gives_error_typeQ (clrz ["bad_color"] "Pups") ValueError)
-
-; _____________________________________________________________________________/ }}}1

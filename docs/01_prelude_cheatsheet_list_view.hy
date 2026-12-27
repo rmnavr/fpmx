@@ -46,8 +46,8 @@ FROM: math            | approx_eq (<-isclose)    ; approx_eq(a, b, *, rel_tol=1e
 FROM: math            | sqrt                     :: sqrt(n)  ; = √n
 DEFN: fpmx            | squared                  :: squared(x)  ; = pow(x,2)
 FROM: math            | dist                     :: dist(p, q) -> float  ; ≈ √((px-qx)² + (py-qy)² ...)
-FROM: math            | hypot                    :: hypot(*coordinates)  ; = √(x² + y² + ...)
-DEFN: fpmx            | normalize                :: normalize(xs) -> xs  ; will throw error for zero-len vector
+FROM: math            | hypot                    :: hypot(x, y, ...)  ; = √(x² + y² + ...)
+DEFN: fpmx            | normalize                :: normalize(xs) -> list  ; = [x/norm(xs), y/norm(xs), ...], will throw error for zero-len vector
 ;: exponents:
 INFO: py              | pow /builtin/
 FROM: math            | exp                      :: exp(x)

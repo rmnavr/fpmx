@@ -78,19 +78,19 @@
                                    (pp.Word NUMS)
                                    (pp.Optional ".")
                                    (pp.Optional (pp.Word NUMS))
-                                   (pp.Optional (+ (pp.oneOf "e E")
-                                                   (pp.Optional (pp.oneOf "- +"))
+                                   (pp.Optional (+ (pp.one_of "e E")
+                                                   (pp.Optional (pp.one_of "- +"))
                                                    (pp.Word NUMS)))))
                     (pp.Combine (+ (pp.Word ".") (pp.Word NUMS)))))
 
     (setv UNPACKER     (| (pp.Literal "#**") (pp.Literal "#*")))
     (setv WORD         (pp.Word (+ ALPHAS WSYMBOLS) (+ ALPHAS NUMS WSYMBOLS ":")))
     (setv KEYWORD      (pp.Combine (+ ":" (pp.Word (+ ALPHAS "_") (+ ALPHAS "_" NUMS)))))
-    (setv QSTRING      (pp.Combine (+  (pp.Optional (pp.oneOf "r f b"))
-                                       (pp.QuotedString   :quoteChar "\""
-                                                          :escChar "\\"
-                                                          :multiline True
-                                                          :unquoteResults False))))
+    (setv QSTRING      (pp.Combine (+  (pp.Optional (pp.one_of "r f b"))
+                                       (pp.QuotedString   :quote_char      "\""
+                                                          :esc_char        "\\"
+                                                          :multiline       True
+                                                          :unquote_results False))))
     (setv OCOMMENT     (pp.Combine (+  (pp.Literal ";;")
                                        (pp.SkipTo (pp.lineEnd)))))
 
@@ -113,7 +113,7 @@
                            WORD
                            UNPACKER
                            NUMBER
-                           (pp.oneOf MSYMBOLS)))
+                           (pp.one_of MSYMBOLS)))
 
     (setv EXPR         (| QEXPR SEXPR CEXPR))
 
@@ -154,7 +154,7 @@
 ; ■ split descr ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{2
 
     ; [t]oken [o]riginal [r]esult [n]ame
-    (defn t_orn [name token] (-> token pp.originalTextFor (.setResultsName name)))
+    (defn t_orn [name token] (-> token pp.original_text_for (.set_results_name name)))
 
     (setv $SEPARATOR "|")
 
@@ -752,12 +752,15 @@
             "def::" #("Annotator2" "Annotator2")})
 
 ; _____________________________________________________________________________/ }}}1
+
+    ; script is supposed to be run from /fpmx dir
+    (setv $SOURCE1 "src/fpmx/prelude/funcs.hy")
+    (setv $SOURCE2 "src/fpmx/prelude/__init__macros.hy")
+    (setv $TARGET_HY_FILE "docs/01_prelude_cheatsheet_list_view.hy")
+    (setv $TARGET_MD_FILE "docs/00_prelude_cheatsheet_table_view.md")
+
 ; RUN ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
 
-    (setv $SOURCE1 "../../src/fpmx/prelude/funcs.hy")
-    (setv $SOURCE2 "../../src/fpmx/prelude/__init__macros.hy")
-    (setv $TARGET_HY_FILE "../../docs/01_prelude_cheatsheet_list_view.hy")
-    (setv $TARGET_MD_FILE "../../docs/00_prelude_cheatsheet_table_view.md")
     (setv _code_funcs (read_file $SOURCE1))
     (setv _code_macros (read_file $SOURCE2))
 

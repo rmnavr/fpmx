@@ -1,8 +1,8 @@
     
-    (import  os)
+    (require fpmx.loader [load_fpmx]) (load_fpmx "prelude")
+
+    (import  os re sys)
     (import  subprocess)
-    (import  _fptk_local *)
-    (require _fptk_local *)
 
 ; [F] run shell command ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
 
@@ -45,7 +45,7 @@
     ; && chains cmd commands (2nd is run only if 1st was successful)
 
     (defn run_test [file]
-        (try (run_shell_command (sconcat "cd " $FPMX_TESTS_DIR " && " $HYCMD " " file))
+        (try (run_shell_command (sconcat $HYCMD " " file))
              (print (colorize 4 (sconcat "Test " file " - finished")))
              (except [Exception]
                      (print "ERROR: failed trying to run test:" file)
@@ -65,44 +65,41 @@
         (setv version (extract_version $VERSION_HEADER (read_file $SETUP_PY)))
         (setv filename (sconcat $FPMX_DIR "/" $TIMESTAMP version))
         (print (colorize 4 "writing new:") filename)
-        (write_file "" filename))
+        (write_to_file filename ""))
 
 ; _____________________________________________________________________________/ }}}1
 
 ; CONFIG ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
 
     (setv $HYCMD            "hy")
-    (setv $FPMX_DIR         "../../src/fpmx")
+    (setv $FPMX_DIR         "src/fpmx")
 
     (setv $VERSION_HEADER   "proj_version")
-    (setv $SETUP_PY         "../../setup.py")
+    (setv $SETUP_PY         "setup.py")
     (setv $TIMESTAMP        "_fpmx_ver_")
 
-    (setv $FPMX_TESTS_DIR   "../../tests")
-    (setv $FPMX_TESTS       [ "test_macros_import.hy"
-                              "test_main.hy"
-                              "test_monads.hy"
-                              "test_term.hy"])
 
-    (setv $DOCGEN_DIR       "../01_doc_generator")
-    (setv $DOCGEN           "doc_generator.hy")
+    (setv $FPMX_TESTS       [ "tests/test_macros_import.hy"
+                              "tests/test_main.hy"
+                              "tests/test_monads.hy"
+                              "tests/test_term.hy"
+                            ])
 
-    (setv $FPMXLOCAL_DIR    "../02_generator_of_fpmx_local")
-    (setv $FPMXLOCAL        "generator_of_fpmx_local.hy")
-
-    (setv $NSMG_DIR         "../03_non_strict_monads_codegen")
-    (setv $NSMG             "nsmg.hy")
+    (setv $DOCGEN           "scripts/01_doc_generator/doc_generator.hy")
+    (setv $FPMXLOCAL        "scripts/02_generator_of_fpmx_local/generator_of_fpmx_local.hy")
+    (setv $NSMG             "scripts/03_non_strict_monads_codegen/monads_codegen.hy")
 
 ; _____________________________________________________________________________/ }}}1
+; run from /fpmx dir please
     
     (print "")
     (print "Version found in setup.py:" (colorize 4 (extract_version $VERSION_HEADER (read_file $SETUP_PY))))
     (print "")
 
-    ; STEP 1 (monad codegen, requires `wy` in cmd)
+    ; STEP 1 (monad codegen, requires `wy2hy` available in cmd)
 
         (print (colorize 7 "[Step 1/4] Generating non-strict monads code (NSMG):"))
-        (try (run_shell_command f"cd {$NSMG_DIR} && {$HYCMD} {$NSMG}")
+        (try (run_shell_command f"{$HYCMD} {$NSMG}")
              (print (colorize 4 "NSMG - finished"))
              (except [Exception] (print "ERROR: failed trying to run NSMG")
                                  (sys.exit 1)))
@@ -117,7 +114,7 @@
         (print "")
         (print (colorize 7 "[Step 3/4] Doc generation for functions:"))
 
-        (try (run_shell_command f"cd {$DOCGEN_DIR} && {$HYCMD} {$DOCGEN}")
+        (try (run_shell_command f"{$HYCMD} {$DOCGEN}")
              (print (colorize 4 "Docgen - finished"))
              (except [Exception] (print "ERROR: failed trying to run docgen")
                                  (sys.exit 1)))
@@ -127,7 +124,7 @@
         (print "")
         (print (colorize 7 "[Step 4/4] Generating fpmx_local:"))
 
-        (try (run_shell_command f"cd {$FPMXLOCAL_DIR} && {$HYCMD} {$FPMXLOCAL}")
+        (try (run_shell_command f"{$HYCMD} {$FPMXLOCAL}")
              (print (colorize 4 "Generating _fpmx_local - finished"))
              (except [Exception] (print "ERROR: failed trying to generate _fpmx_local")
                                  (sys.exit 1)))

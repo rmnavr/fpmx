@@ -86,24 +86,25 @@
 ; _____________________________________________________________________________/ }}}1
 
 ; ===========================================================================
+; run from /fpmx
 
     (setv $FILE_MAYBE
-        (NamingGroup :strict_wy "../../src/fpmx/_wy_source/strict/maybeM.wy"
-                    :non_strict_wy "../../src/fpmx/_wy_source/monads/maybeM.wy"
-                    :strict_hy "../../src/fpmx/strict/maybeM.hy"
-                    :non_strict_hy "../../src/fpmx/monads/maybeM.hy"))
+        (NamingGroup :strict_wy "src/fpmx/_wy_source/strict/maybeM.wy"
+                    :non_strict_wy "src/fpmx/_wy_source/monads/maybeM.wy"
+                    :strict_hy "src/fpmx/strict/maybeM.hy"
+                    :non_strict_hy "src/fpmx/monads/maybeM.hy"))
 
     (setv $FILE_RESULT
-        (NamingGroup :strict_wy "../../src/fpmx/_wy_source/strict/resultM.wy"
-                    :non_strict_wy "../../src/fpmx/_wy_source/monads/resultM.wy"
-                    :strict_hy "../../src/fpmx/strict/resultM.hy"
-                    :non_strict_hy "../../src/fpmx/monads/resultM.hy"))
+        (NamingGroup :strict_wy "src/fpmx/_wy_source/strict/resultM.wy"
+                    :non_strict_wy "src/fpmx/_wy_source/monads/resultM.wy"
+                    :strict_hy "src/fpmx/strict/resultM.hy"
+                    :non_strict_hy "src/fpmx/monads/resultM.hy"))
 
     (setv $FILE_MAYBE_WRITER
-        (NamingGroup :strict_wy "../../src/fpmx/_wy_source/strict/writerMaybeT.wy"
-                    :non_strict_wy "../../src/fpmx/_wy_source/monads/writerMaybeT.wy"
-                    :strict_hy "../../src/fpmx/strict/writerMaybeT.hy"
-                    :non_strict_hy "../../src/fpmx/monads/writerMaybeT.hy"))
+        (NamingGroup :strict_wy "src/fpmx/_wy_source/strict/writerMaybeT.wy"
+                    :non_strict_wy "src/fpmx/_wy_source/monads/writerMaybeT.wy"
+                    :strict_hy "src/fpmx/strict/writerMaybeT.hy"
+                    :non_strict_hy "src/fpmx/monads/writerMaybeT.hy"))
 
     (process_ngroup $FILE_MAYBE)
     (process_ngroup $FILE_RESULT)

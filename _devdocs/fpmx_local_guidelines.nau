@@ -3,9 +3,11 @@
     Suppose you want to have it placed at: proj/utils/fpmx_local
 
     Then:
+
     1) You'll have to import fpmx as:
        @@ import proj.utils.fpmx_local.prelude
        @@ require proj.utils.fpmx_local.prelude *
+
     2) Accordingly, in all fpmx files:
        - all inner reimports must follow the same pattern:
          @@ require proj.utils.fpmx_local.prelude.from_hyrule [->]
