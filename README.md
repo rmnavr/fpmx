@@ -14,7 +14,6 @@ fpmx is implemented as a two-tier system:
 2. **extras** — a collection of modules that contain specialized, domain-specific, or experimental FP/math features.
 
 <!-- __________________________________________________________________________/ }}}1 -->
-
 <!-- Prelude ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
 # Prelude
@@ -52,7 +51,7 @@ Buffed threaders (`=>` and `=>>` macro):
 ```
 
 Haskellish function signature (`def::` macro):
-```
+```hy
 (def:: int -> int => (of Optional float)
        safe_div [x y] (if (zeroQ y) None (div x y)))
 ```
@@ -62,9 +61,9 @@ And many more.
 ## Docs
 
 | Link | Description |
-| --- | --- |
+| ---  | ---         |
 | [Cheatsheet (table form)](docs/00_prelude_cheatsheet_table_view.md) | **Start with this one. It will give you good overview of whole prelude**. Full doc, clickable table, has limited description of prelude macros.
-| [fpmx macros](docs/02_prelude_macros.md) | Detailed description of prelude macros
+| [fpmx macros](docs/02_prelude_macros.md)                            | Detailed description of prelude macros
 
 See also: [Dev cheatsheet (one-liners form)](docs/01_prelude_cheatsheet_list_view.hy) — shortened doc, maybe usefull for quick glance
 
@@ -76,7 +75,7 @@ See also: [Dev cheatsheet (one-liners form)](docs/01_prelude_cheatsheet_list_vie
 Docs:
 
 | Link | Description |
-| --- | --- |
+| ---  | ---         |
 | [utils for terminal](docs/terminal.md) | ANSI-escape-style coloring, quick plotting, etc.
 | [strict typing](docs/strict_typing.md) | Offers some helpers for strict type checking. Requires [pydantic](https://github.com/pydantic/pydantic)
 | [monads](docs/monads.md)               | Maybe and Result monad, WriterMaybe transformer. Have opinionated function-first API (contrast it with "method chaining" API). Implemented in normal and strict (requiring [pydantic](https://github.com/pydantic/pydantic)) variants

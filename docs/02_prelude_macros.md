@@ -3,102 +3,92 @@
 
 # full list of fpmx prelude macros
 
-fpmx offers following macros:
-* Anonymous functions recognizing `it` or `%1`, `%2`, ... as arguments:
-  * `fm`
-  * `f>`
-  * `(l)mapm`
-  * `(l)filterm`
-* Getters and threading macros:
-  * `=>` and `=>>` — macros combining hy `.` and `->` (or `->>`) macros
-  * `p:` — pipe of partials
-  * `getattrm` — macros like `getattr` but with special syntax
-  * `(l)pluckm` — buffed `(l)pluck` from funcy
-* Haskell-style typing annotations:
-  * `f::` — macro for annotating callables
-  * `def::` — macros for annotating functions via haskell-style signature
-* Macros for testing:
-  * `assertm`
-  * `gives_error_typeQ`
+Reimports of macros from `hyrule` lib:
+* `of`
+* `comment`
+* `ncut`
+* `case`, `unless`, `lif`, `branch`
+* `do_n`, `list_n`,
+* `->`, `->>`, `as->`, `doto`
+
+fpmx-native macros:
+| Group                             | Macros |
+| ---                               | ---    |
+| Lambdas                           | `fm`, `f>`, `(l)mapm`, `(l)filterm`
+| Getters/Threaders                 | `=>`, `=>>`, `p:`, `getattrm`, `(l)pluckm`
+| Haskellish function annotators    | `f::`, `def::`
+| For tests                         | `assertm`, `gives_error_typeQ`
 
 <!-- __________________________________________________________________________/ }}}1 -->
+<!-- Lambdas:           fm, f>, (l)mapm, (l)filterm ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
 # Lambdas
-<!-- fm, f>, (l)mapm, (l)filterm ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
-## `fm`, `f>`, `(l)mapm`, `(l)filterm` — macros for writing lambdas
+`fm`, `f>`, `(l)mapm`, `(l)filterm` — macros for writing lambdas.
 
-Those macros all have same similar arguments recognition:
+All of those macros have the same arguments recognition schema:
 - either `it` as a solo-argument
 - or `%i` for multi-arguments (from `%1` to `%9`)
 - those 2 approaches cannot be mixed
 
-Macros description:
-- `fm` defines lambda
-- `f>` defines and immediately applicates lambda (which is handy in threading macros, see corresponding chapter)
-- `mapm` and `lmapm` are both `map` that require lambda-syntax
-- `filterm` and `lfilterm` are both `filter` that require lambda-syntax
-
+`fm` macro — lambda:
 ```hy
-(fm (* it 2))               ; -> (fn [it] (* it 2))
-(fm (* it %1 2))            ; -> will give error (can't mix "it" with "%1")
+(fm (* it 2))           ; -> (fn [it] (* it 2))
+(fm (* it %1 2))        ; -> error, can't mix "it" with "%1"
 
-; Just as original fn, fm will also work correctly with non-() forms:
-(fm abs)                    ; -> (fn [] abs)
-(fm [%1 (str %2)])          ; -> (fn [%1 %2] [%1 (str %2)])
-
-; Just as original fn, fm will also work correctly with multiforms:
-(fm (print it) it)          ; -> (fn [it] (print it) it)
+; works with non-() forms and multi-forms:
+(fm abs)                ; -> (fn [] abs)
+(fm [%1 (str %2)])      ; -> (fn [%1 %2] [%1 (str %2)])
+(fm (print it) it)      ; -> (fn [it] (print it) it)
 
 ; fm will be able to find "it" or "%n" in formatted strings:
-(fm f"value = {it}")        ; -> (fn [it] f"value = {it}")
-; fm will NOT be able to find "it" or "%n" in py expression:
-(fm (py "print(it)"))       ; -> (fn [] (py "print(it)"))
+(fm f"value = {it}")    ; -> (fn [it] f"value = {it}")
+
+; LIMITATION: fm will NOT be able to find "it" or "%n" inside py expression:
+(fm (py "print(it)"))   ; -> (fn [] (py "print(it)"))
 ```
 
+`f>` macro — lambda with immediate application, usefull with threaders (see further):
 ```hy
-; f> defines and immediately applicates lambda:
 (f> (print it) 3)           ; -> ((fn [it] (print it)) 3)
+(f> (* %1 %2) 3 7)          ; -> ((fn [%1 %2] (* %1 %2)) 3 7)
 
-; f> works only with single form, use "do" for mutliforms:
+; use "do" for mutliforms:
 (f> (do (print it) it) 3)   ; -> ((fn [it] (print it) it) 3)
 ```
 
-
-Macros `(l)mapm` and `(l)filterm` can only contain one form in place of function:
+`(l)mapm` and `(l)filterm` macros:
 ```hy
 (mapm (pow %1 2) [1 2 3])   ; -> (map (fn [%1] (pow %1 2)) [1 2 3])
 (lmapm (pow %1 2) [1 2 3])  ; -> (list (map (fn [%1] (pow %1 2)) [1 2 3]))
 (filterm (> it 1) [1 2 3])  ; -> (filter (fn [it] (> it 1)) [1 2 3])
 (lfilterm (> %1 1) [1 2 3]) ; -> (list (filter (fn [%1] (> %1 1)) [1 2 3]))
 
-; this will not work:
-(mapm (print it) it [1 2 3])        ; Syntax error
-; use "do" instead:
-(mapm (do (print it) it) [1 2 3])   ; (map (fn [it] (do (print it) (it))) [1 2 3])
+; use "do" for multiforms:
+(mapm (do (print it) it) [1 2 3])   ; -> (map (fn [it] (do (print it) (it))) [1 2 3])
 
-; notice that fm generates 0-arg lambdas if no arg ("it" or "%1" and such) is provided,
-; thus making following use of (l)mapm and (l)filterm formally correct, but useless:
+; CAVEAT: 0-arg form (when no `it` or `%n` is used) is possible, but useless:
 (mapm abs [1 2 3])          ; -> (map (fn [] abs) [1 2 3])
-; in such cases use basic map instead:
+; use basic `map` instead:
 (map abs [1 2 3])
 ```
 
 <!-- __________________________________________________________________________/ }}}1 -->
+<!-- Threaders/Getters: =>/=>>, p:, (l)pluckm, getattrm ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
 # Threaders and getters
 
-Macros in this group consistently use syntax `.attr` for attribute access
-and `(.method)` for method calls.
+Macros in this group consistently use syntax `.attr` for attribute access and `(.method)` for method calls.
 > This is in contrast with hyrule's macro `->` where both `.smth` and `(.smth)` are seen as method calls.
 
-<!-- => and =>> ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
+<!-- ■ => and =>> ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{2 -->
 
 ## `=>` and `=>>` — buffed threaders
 
 Macro `=>` (`=>>`) combines functions of `.` and `->` (`=>>`) macros by:
-* recognizing [NEW] syntax elements ("new" with regard to basic syntax of `->`/`->>`)
-* [MOD]ifying .attr/.mth syntax of `->` (`->>`)
+* recognizing **[NEW]** syntax elements ("new" with regard to basic syntax of `->`/`->>`)
+* **[MOD]**ifying .attr/.mth syntax of `->` (`->>`)
+* **[MOD]**ifying expected recognition of `f>` macro
 
 ```hy
 ; - SLOT is position where arg will be placed
@@ -106,83 +96,66 @@ Macro `=>` (`=>>`) combines functions of `.` and `->` (`=>>`) macros by:
 ;   but "n" (even if n==-2) will be seen as function
 
 (=>  obj
-     -2                   ; [NEW] integer | expanded to: (get SLOT -2)
-     "key"                ; [NEW] string  | expanded to: (get SLOT "key")
-     [0 "key"]            ; [NEW] list    | expanded to: (get SLOT 0 "key")
-     .attr                ; [MOD]         | expanded to: SLOT.attr
-     (.mth a1 a2 ...)     ;               | expanded to: (.mth SLOT a1 a2 ...)
-     function             ;               | expanded to: (function SLOT)
-     (function a1 a2 ...) ;               | expanded to: (function SLOT a1 a2 ...)
-     ((fn [x] (* x 2)))   ;               | expanded to: ((fn [x] (* x 2)) SLOT)
-     (f> (* it 2))        ; [MOD]         | expanded to: ((fn [it] (* it 2)) SLOT) | *see note below
+     -2                     ; [NEW] integer ; (get SLOT -2)
+     "key"                  ; [NEW] string  ; (get SLOT "key")
+     [0 "key"]              ; [NEW] list    ; (get SLOT 0 "key")
+     .attr                  ; [MOD]         ; SLOT.attr
+     (.mth a1 a2 ...)       ;               ; (.mth SLOT a1 a2 ...)
+     function               ;               ; (function SLOT)
+     (function a1 a2 ...)   ;               ; (function SLOT a1 a2 ...)
+     ((fn [x y] (* x y)) 2) ;               ; ((fn [x y] (* x y)) SLOT 2)
+     ((fm (* %1 %2)) 2)     ;               ; ((fm (* %1 %2)) SLOT 2)
+     (f> (* %1 %2) 2)       ; [MOD]         ; (f> (* %1 %2) SLOT 2) 
      )
 
 (=>> obj
-     -2                   ; [NEW] integer | expanded to: (get SLOT -2)
-     "key"                ; [NEW] string  | expanded to: (get SLOT "key")
-     [0 "key"]            ; [NEW] list    | expanded to: (get SLOT 0 "key")
-     .attr                ; [MOD]         | expanded to: SLOT.attr
-     (.mth a1 a2 ...)     ; [MOD]         | expanded to: (.mth SLOT a1 a2 ...) | *see note below
-     function             ;               | expanded to: (function SLOT)
-     (function a1 a2)     ;               | expanded to: (function a1 a2 SLOT)
-     ((fn [x] (* x 2)))   ;               | expanded to: ((fn [x] (* x 2)) SLOT)
-     (f> (* it 2))        ;               | expanded to: ((fn [it] (* it 2)) SLOT)
+     -2                     ; [NEW] integer ; (get SLOT -2)
+     "key"                  ; [NEW] string  ; (get SLOT "key")
+     [0 "key"]              ; [NEW] list    ; (get SLOT 0 "key")
+     .attr                  ; [MOD]         ; SLOT.attr
+     (.mth a1 a2 ...)       ; [MOD]         ; (.mth SLOT a1 a2 ...) 
+     function               ;               ; (function SLOT)
+     (function a1 a2)       ;               ; (function a1 a2 SLOT)
+     ((fn [x y] (* x y)) 1) ;               ; ((fn [x y] (* x y)) 1 SLOT)
+     ((fm (* %1 %2)) 1)     ;               ; ((fm (* %1 %2)) 1 SLOT)
+     (f> (* %1 %2) 1)       ;               ; (f> (* %1 %2) 1 SLOT) 
      )
 ```
 
-Notice there are 2 exceptions to standard behaviours:
+Notice what `=>`/`=>>` modified:
 
-1. when `=>` sees `(f> ...)`:
+```hy
+(->> obj (.mth a1 a2))  ; (a1.mth a2 obj), originally not usefull
+(=>> obj (.mth a1 a2))  ; (obj.mth a1 a2), now very usefull
 
-   ```hy
-   (-> obj (f> (* it 2))     ; expanded to: (f> obj (* it 2))
-   ; this generates incorrect f> macro
+(-> 3 (f> (* it 2)))    ; (f> 3 (* it 2)), origanally would give error
+(=> 3 (f> (* it 2)))    ; (f> (* it 2) 3), now very usefull
+```
 
-   ; for this reason => works differently:
-   (=> obj (f> (* it 2))     ; expanded to: (f> (* it 2) obj)
-   ```
-
-2. when `=>>` sees `(.mth a1 a2 ...)`:
-
-   ```hy
-   (->> obj (.mth a1 a2))    ; expanded to: (a1.mth a2 obj)
-   ; this doesn't seem very usefull;
-   ; moreover, following syntax achieves the same result:
-   (->> obj (a1.mth a2))     ; expanded to: (a1.mth a2 obj)
-
-   ; for this reason =>> works differently:
-   (=>> obj (.mth a1 a2))    ; expanded to: (obj.mth a1 a2)
-   ; you also retain original usage if needed:
-   (=>> obj (a1.mth a2))     ; expanded to: (a1.mth a2 ojb)
-   ```
-
-
-<!-- __________________________________________________________________________/ }}}1 -->
-<!-- p: ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
+<!-- _____________________________________________________________________/ }}}2 -->
+<!-- ■ p: ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{2 -->
 
 ## `p:` — pipe of partials
 
-`p:` has syntax similar to `=>>` macro, but does not need to be called immediately.
-Internally piping is implemented via partial application with [funcy.partial](https://funcy.readthedocs.io/en/stable/funcs.html#partial).
+`p:` (pipe) has syntax similar to `=>>` macro, but does not need to be called immediately.
+> Internally piping is implemented via partial application with
+> [funcy.partial](https://funcy.readthedocs.io/en/stable/funcs.html#partial).
 
 ```hy
-; - SLOT is position where arg will be placed
-; - notice that when p: sees "-2" it sees it as integer,
-;   but "n" (even if n==-2) will be seen as function
-
-(p: -2                   ; integer | equiv to: (get SLOT -2)
-    "key"                ; string  | equiv to: (get SLOT "key")
-    [0 "key"]            ; list    | equiv to: (get SLOT 0 "key")
-    .attr                ;         | equiv to: SLOT.attr
-    (.mth a1 a2 ...)     ;         | equiv to: (SLOT.mth a1 a2 ...)
-    function             ;         | equiv to: (function SLOT)
-    (function a1 a2)     ;         | equiv to: (function a1 a2 SLOT)
-    ((fn [x] (* x 2)))   ;         | equiv to: ((fn [x] (* x 2)) SLOT)
-    (f> (* it 2))        ;         | equiv to: ((fn [it] (* it 2)) SLOT)
-    )
+(p:  -2                     ; integer       ; (get SLOT -2)
+     "key"                  ; string        ; (get SLOT "key")
+     [0 "key"]              ; list          ; (get SLOT 0 "key")
+     .attr                  ;               ; SLOT.attr
+     (.mth a1 a2 ...)       ;               ; (SLOT.mth a1 a2 ...)
+     function               ;               ; (function SLOT)
+     (function a1 a2)       ;               ; (function a1 a2 SLOT)
+     ((fn [x y] (* x y)) 1) ;               ; ((fn [x y] (* x y)) 1 SLOT)
+     ((fm (* %1 %2)) 1)     ;               ; ((fm (* %1 %2)) 1 SLOT)
+     (f> (* %1 %2) 1)       ;               ; (f> (* %1 %2) 1 SLOT) 
+     )
 ```
 
-Working example:
+Example:
 ```hy
 (import operator)
 (setv x 4)
@@ -200,116 +173,112 @@ Working example:
 (print (pipe x))                     ; returns <class 'bool'>
 ```
 
-<!-- __________________________________________________________________________/ }}}1 -->
-<!-- (l)pluckm ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
+<!-- _____________________________________________________________________/ }}}2 -->
+<!-- ■ (l)pluckm, getattrm ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{2 -->
 
-## `(l)pluckm` — unification of lpluck/lpluck_attr funcs from funcy lib
+## `(l)pluckm` and `getattrm`
 
-`pluckm` extends [funcy.pluck](https://funcy.readthedocs.io/en/stable/colls.html#pluck)
+Macro `pluckm` extends [funcy.pluck](https://funcy.readthedocs.io/en/stable/colls.html#pluck)
 to be able to recognize `(pluckm .attr xs)` syntax for accessing attributes.
-
-`lpluckm` is just calling list on top of `pluckm`.
+> `lpluckm` is just calling list on top of `pluckm`
 
 ```hy
-; .attr syntax expands to lpluck_attr:
-(pluckm .attr xs)   ; (pluck_attr "attr" xs)
-
-; everything else is expanded to lpluck:
+; pluck by index/key:
 (pluckm (+ i 3) xs) ; (pluck (+ i 3) xs)
 (pluckm "key" xs)   ; (pluck "key" xs)
 
+; pluck by attr:
+(pluckm .attr xs)   ; (pluck_attr "attr" xs)
+
 ; to pass attr as string, use basic pluck_attr:
 (pluck_attr "attr" cs)
-
 ```
 
-<!-- __________________________________________________________________________/ }}}1 -->
-<!-- getattrm ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
-
-## `getattrm`
-
-The only thing this macros does is allowing `.attr` syntax for getattr:
+Macro `getattrm` has single purpose: allow `.attr` syntax for getattr:
 
 ```hy
 (getattrm Point "x")     ; -> (getattr Point "x")
 (getattrm Point .x)      ; -> (getattr Point "x")
 ```
 
+<!-- _____________________________________________________________________/ }}}2 -->
+
 <!-- __________________________________________________________________________/ }}}1 -->
+<!-- Typing:            f::, def:: ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
 # Typing
-<!-- f:: ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
-## `f::` — macros for annotating Callables
+<!-- ■ f:: ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{2 -->
 
-Expanded into `Callable` annotation (with args and return types).
-One possible usage might be defining interfaces (if functions are used in that role).
+## `f::`
+
+`f::` macro is expanded into `Callable` annotation (with args and return types).
+One possible usage might be defining interfaces (when functions are used in that role).
 
 ```hy
 (setv ICaller (f:: int -> int -> float => (of Tuple int str)))
 ; equivalent py-code: ICaller = Callable[[int, int, float], Tuple[int, str]]
 ```
 
-<!-- __________________________________________________________________________/ }}}1 -->
-<!-- def:: ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
+<!-- _____________________________________________________________________/ }}}2 -->
+<!-- ■ def:: ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{2 -->
 
-## `def::` — macros for annotating functions via haskell-style signature
+## `def::`
 
-Functions defined with `def::` macro will be annotated by values derived from user-given signature.
+Macro `def::` defines functions with haskellish signature.
 
-Special symbols are recognized inside signature:
-- `->` separates arguments
-- `=>` marks function return type
-- `@` marks no signature
-
-Special hy/python symbols, used in args definition (`/`, `*`, `#*` and `#**`) will be successfully recognized too (see expected syntax below).
-Obviously, their order in signature and their order in function args list should match.
-
-Examples:
+Basic example:
 ```hy
-    ; basic example:
-    (def:: int -> int => int
-        f1 [a b] (+ a b))
-    ; it will be expanded to:
-    (defn #^ int f1
-        [#^ int a #^ int b] (+ a b))
-
-    ; zero-args function:
-    (def:: => int
-        f2 [] (print "hello"))
-
-    ; skip annotations for some args:
-    (def:: @ -> int => @
-        f3 [x y] (+ x y))
-
-    ; decorators list can be given before function name:
-    (def:: int -> int => int
-        [decorator] f4 [a b] (+ a b))
-
-    ; complex args example:
-    (def:: int -> int -> / -> int -> * -> int -> #** dict => int
-        f5 [a b / c * d #** kwargs] (+ a b c d))
-
-    ; another complex args example:
-    (def:: int -> int -> / -> int -> #* int -> #** dict => int
-        f6 [a b / c #* args #** kwargs] (+ a b c))
-
-    ; syntax for skipping annotations for #* and #** args:
-    (def:: @ -> @ -> / -> @ -> #* @ -> #** @ => @
-        f7 [a b / c #* args #** kwargs] (+ a b c))
-
-    ; traditional hy syntax for types applies as usual,
-    ; you can even use fpmx f:: macro (for example for factories, closures and such)
-    (def:: (of List int) -> (of Optional float) => (f:: int => float)
-        f8 [xs t] (defn innerF [n] (+ (get xs n) (if (= t None) 0 t))))
-
-    ; You can call (help ff) to see that function indeed was annotated correctly
+; basic example:
+(def:: int -> int => int
+    f [a b] (+ a b))
+; it will be expanded to:
+(defn #^ int f
+    [#^ int a #^ int b] (+ a b))
 ```
 
+Zero-args function:
+```hy
+(def:: => int
+    f [] (print "hello"))
+```
+
+Using decorators:
+```hy
+(def:: int -> int => int
+    [decorator1 decorator2] f [a b] (+ a b))
+```
+
+Full annotations (rely on basic `/`, `*`, `#*` and `#**` hy symbols):
+```hy
+(def:: int -> int -> / -> int -> * -> int -> #** dict => int
+    f [a b / c * d #** kwargs] (+ a b c d))
+
+(def:: int -> int -> / -> int -> #* int -> #** dict => int
+    f [a b / c #* args #** kwargs] (+ a b c))
+```
+
+Skip annotations (use `@`):
+```hy
+(def:: @ -> int => @
+    f [x y] (+ x y))
+
+(def:: @ -> @ -> / -> @ -> #* @ -> #** @ => @
+    f [a b / c #* args #** kwargs] (+ a b c))
+```
+
+Traditional hy syntax for types applies as usual:
+```hy
+(def:: (of List int) -> (of Optional float) => (f:: int => float)
+    f [xs t] (defn innerF [n] (+ (get xs n) (if (= t None) 0 t))))
+```
+
+<!-- _____________________________________________________________________/ }}}2 -->
+
 <!-- __________________________________________________________________________/ }}}1 -->
+<!-- Testing:           assertm, gives_error_typeQ ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
 # Testing
-<!-- assertm, gives_error_typeQ ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
 ## `assertm`
 
@@ -318,9 +287,9 @@ assertm(op, arg1, arg2) -> bool | Error
 ```
 
 Checks if `(op arg1 arg2)` returns True and also:
-1. Prints source expressions when check fails
+1. **Prints** source expressions when check fails
 2. Will return:
-   - True when checks is true
+   - True when checks is True
    - False when check is False
    - Error object when check was not able to be calculated
 
