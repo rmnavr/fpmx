@@ -2943,14 +2943,14 @@ Help on function field in module dataclasses:
 
 field(
     *,
-    default=<dataclasses._MISSING_TYPE object at 0x000002AEBEF05010>,
-    default_factory=<dataclasses._MISSING_TYPE object at 0x000002AEBEF05010>,
+    default=<dataclasses._MISSING_TYPE object at 0x0000021364D75010>,
+    default_factory=<dataclasses._MISSING_TYPE object at 0x0000021364D75010>,
     init=True,
     repr=True,
     hash=None,
     compare=True,
     metadata=None,
-    kw_only=<dataclasses._MISSING_TYPE object at 0x000002AEBEF05010>,
+    kw_only=<dataclasses._MISSING_TYPE object at 0x0000021364D75010>,
     doc=None
 )
     Return an object to identify dataclass fields.
@@ -2979,7 +2979,9 @@ Kind: Macro from [fpmx/hyrule]
 Info: example: (of List int) which is equiv to py-code: List[int]
 ```
 
-<a id="annotator-b"></a>## def::
+<a id="annotator-b"></a>
+
+## def::
 
 [go up](#fpmx-prelude-cheatsheet)
 
@@ -2989,7 +2991,9 @@ Kind: Macro from [fpmx]
 Info: define func with Haskell-style signature; example: (def:: int -> int => float fdivide [x y] (/ x y))
 ```
 
-<a id="annotator-a"></a>## f::
+<a id="annotator-a"></a>
+
+## f::
 
 [go up](#fpmx-prelude-cheatsheet)
 
@@ -4030,7 +4034,9 @@ Sgnt: (fm (* it 3))
 Info: anonymous function that accepts args in form of 'it' or '%1', '%2', ... '%9'
 ```
 
-<a id="lambda-with-appl"></a>## f>
+<a id="lambda-with-appl"></a>
+
+## f>
 
 [go up](#fpmx-prelude-cheatsheet)
 
@@ -4512,7 +4518,9 @@ Kind: Macro from [fpmx/hyrule]
 Sgnt: (list_n n #* body) -> List
 ```
 
-<a id="hyrule-threading-a"></a>## ->
+<a id="hyrule-threading-a"></a>
+
+## ->
 
 [go up](#fpmx-prelude-cheatsheet)
 
@@ -4521,7 +4529,9 @@ Name: ->
 Kind: Macro from [fpmx/hyrule]
 ```
 
-<a id="hyrule-threading-b"></a>## ->>
+<a id="hyrule-threading-b"></a>
+
+## ->>
 
 [go up](#fpmx-prelude-cheatsheet)
 
@@ -4530,7 +4540,9 @@ Name: ->>
 Kind: Macro from [fpmx/hyrule]
 ```
 
-<a id="hyrule-threading-c"></a>## as->
+<a id="hyrule-threading-c"></a>
+
+## as->
 
 [go up](#fpmx-prelude-cheatsheet)
 
@@ -4539,7 +4551,9 @@ Name: as->
 Kind: Macro from [fpmx/hyrule]
 ```
 
-<a id="hyrule-threading-d"></a>## doto
+<a id="hyrule-threading-d"></a>
+
+## doto
 
 [go up](#fpmx-prelude-cheatsheet)
 
@@ -4549,7 +4563,9 @@ Kind: Macro from [fpmx/hyrule]
 Info: mutating
 ```
 
-<a id="fpmx-threading-a"></a>## =>
+<a id="fpmx-threading-a"></a>
+
+## =>
 
 [go up](#fpmx-prelude-cheatsheet)
 
@@ -4559,7 +4575,9 @@ Kind: Macro from [fpmx]
 Info: unification of dot-macro and ->
 ```
 
-<a id="fpmx-threading-b"></a>## =>>
+<a id="fpmx-threading-b"></a>
+
+## =>>
 
 [go up](#fpmx-prelude-cheatsheet)
 
@@ -4569,7 +4587,9 @@ Kind: Macro from [fpmx]
 Info: unification of dot-macro and ->>
 ```
 
-<a id="pipe-of-partials"></a>## p:
+<a id="pipe-of-partials"></a>
+
+## p:
 
 [go up](#fpmx-prelude-cheatsheet)
 

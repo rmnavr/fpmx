@@ -640,7 +640,7 @@
         ;
         setv title
             if : in fentity.name $ASCII_NAMES_TABLE
-                 sconcat "<a id=\"" (get $ASCII_NAMES_TABLE fentity.name) f"\"></a>## {fentity.name}"
+                 sconcat "<a id=\"" (get $ASCII_NAMES_TABLE fentity.name) f"\"></a>\n\n## {fentity.name}"
                  sconcat "## " fentity.name
         ;
         setv card  : fentity2card fentity
