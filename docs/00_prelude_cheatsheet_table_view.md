@@ -697,7 +697,9 @@ Info: = √(x² + y² + ...)
 ```hy
 Help on built-in function hypot in module math:
 
-hypot(*coordinates)
+hypot(...)
+    hypot(*coordinates) -> value
+
     Multidimensional Euclidean distance from the origin to a point.
 
     Roughly equivalent to:
@@ -2107,8 +2109,8 @@ class compress(builtins.object)
  |
  |  Return data elements corresponding to true selector elements.
  |
- |  Forms a shorter iterator from selected data elements using the selectors
- |  to choose the data elements.
+ |  Forms a shorter iterator from selected data elements using the selectors to
+ |  choose the data elements.
  |
  |  Methods defined here:
  |
@@ -2120,6 +2122,9 @@ class compress(builtins.object)
  |
  |  __next__(self, /)
  |      Implement next(self).
+ |
+ |  __reduce__(self, /)
+ |      Return state information for pickling.
  |
  |  ----------------------------------------------------------------------
  |  Static methods defined here:
@@ -2195,7 +2200,7 @@ Kind: Reimport from [typing]
 Help on _SpecialGenericAlias in module typing:
 
 List = typing.List
-    Deprecated alias to list.
+    A generic version of list.
 ```
 
 ## Tuple
@@ -2235,7 +2240,7 @@ Kind: Reimport from [typing]
 Help on _SpecialGenericAlias in module typing:
 
 Dict = typing.Dict
-    Deprecated alias to dict.
+    A generic version of dict.
 ```
 
 ## Union
@@ -2248,69 +2253,37 @@ Kind: Reimport from [typing]
 ```
 
 ```hy
-Help on class Union in module typing:
+Help on _SpecialForm in module typing:
 
-class Union(builtins.object)
- |  Represent a union type
- |
- |  E.g. for int | str
- |
- |  Methods defined here:
- |
- |  __eq__(self, value, /)
- |      Return self==value.
- |
- |  __ge__(self, value, /)
- |      Return self>=value.
- |
- |  __getattribute__(self, name, /)
- |      Return getattr(self, name).
- |
- |  __getitem__(self, key, /)
- |      Return self[key].
- |
- |  __gt__(self, value, /)
- |      Return self>value.
- |
- |  __hash__(self, /)
- |      Return hash(self).
- |
- |  __le__(self, value, /)
- |      Return self<=value.
- |
- |  __lt__(self, value, /)
- |      Return self<value.
- |
- |  __mro_entries__(self, object, /)
- |
- |  __ne__(self, value, /)
- |      Return self!=value.
- |
- |  __or__(self, value, /)
- |      Return self|value.
- |
- |  __repr__(self, /)
- |      Return repr(self).
- |
- |  __ror__(self, value, /)
- |      Return value|self.
- |
- |  ----------------------------------------------------------------------
- |  Class methods defined here:
- |
- |  __class_getitem__(object, /)
- |      Create a union containing the given types
- |
- |  ----------------------------------------------------------------------
- |  Data descriptors defined here:
- |
- |  __args__
- |
- |  __origin__
- |      Always returns the type
- |
- |  __parameters__
- |      Type variables in the types.UnionType.
+Union = typing.Union
+    Union type; Union[X, Y] means either X or Y.
+
+    On Python 3.10 and higher, the | operator
+    can also be used to denote unions;
+    X | Y means the same thing to the type checker as Union[X, Y].
+
+    To define a union, use e.g. Union[int, str]. Details:
+    - The arguments must be types and there must be at least one.
+    - None as an argument is a special case and is replaced by
+      type(None).
+    - Unions of unions are flattened, e.g.::
+
+        assert Union[Union[int, str], float] == Union[int, str, float]
+
+    - Unions of a single argument vanish, e.g.::
+
+        assert Union[int] == int  # The constructor actually returns int
+
+    - Redundant arguments are skipped, e.g.::
+
+        assert Union[int, str, int] == Union[int, str]
+
+    - When comparing unions, the argument order is ignored, e.g.::
+
+        assert Union[int, str] == Union[str, int]
+
+    - You cannot subclass or instantiate a union.
+    - You can use Optional[X] as a shorthand for Union[X, None].
 ```
 
 ## TypedDict
@@ -2345,22 +2318,14 @@ TypedDict(typename, fields=<sentinel>, /, *, total=True)
         >>> Point2D(x=1, y=2, label='first') == dict(x=1, y=2, label='first')
         True
 
-    The type info can be accessed by calling annotationlib.get_annotations(Point2D), and
-    via the Point2D.__required_keys__ and Point2D.__optional_keys__ frozensets.
+    The type info can be accessed via the Point2D.__annotations__ dict, and
+    the Point2D.__required_keys__ and Point2D.__optional_keys__ frozensets.
     TypedDict supports an additional equivalent form::
 
         Point2D = TypedDict('Point2D', {'x': int, 'y': int, 'label': str})
 
     By default, all keys must be present in a TypedDict. It is possible
-    to override this by using the NotRequired and Required special forms::
-
-        class Point2D(TypedDict):
-            x: int               # the "x" key must always be present (Required is the default)
-            y: NotRequired[int]  # the "y" key can be omitted
-
-    This means that a Point2D TypedDict can have the "y" key omitted, but the "x" key must be present.
-    Items are required by default, so the Required special form is not necessary in this example.
-    In addition, the total argument to the TypedDict function can be used to make all items not required::
+    to override this by specifying totality::
 
         class Point2D(TypedDict, total=False):
             x: int
@@ -2369,8 +2334,16 @@ TypedDict(typename, fields=<sentinel>, /, *, total=True)
     This means that a Point2D TypedDict can have any of the keys omitted. A type
     checker is only expected to support a literal False or True as the value of
     the total argument. True is the default, and makes all items defined in the
-    class body be required. The Required special form can be used to mark individual
-    keys as required in a total=False TypedDict.
+    class body be required.
+
+    The Required and NotRequired special forms can also be used to mark
+    individual keys as being required or not required::
+
+        class Point2D(TypedDict):
+            x: int               # the "x" key must always be present (Required is the default)
+            y: NotRequired[int]  # the "y" key can be omitted
+
+    See PEP 655 for more details on Required and NotRequired.
 
     The ReadOnly special form can be used
     to mark individual keys as immutable for type checkers::
@@ -2378,8 +2351,6 @@ TypedDict(typename, fields=<sentinel>, /, *, total=True)
         class DatabaseUser(TypedDict):
             id: ReadOnly[int]  # the "id" key must not be modified
             username: str      # the "username" key can be changed
-
-    See PEPs 589, 655, and 705 for more information.
 ```
 
 ## NamedTuple
@@ -2395,7 +2366,7 @@ Kind: Reimport from [typing]
 Help on function NamedTuple in module typing:
 
 NamedTuple(typename, fields=<sentinel>, /, **kwargs)
-    Typed version of collections.namedtuple.
+    Typed version of namedtuple.
 
     Usage::
 
@@ -2407,8 +2378,8 @@ NamedTuple(typename, fields=<sentinel>, /, **kwargs)
 
         Employee = collections.namedtuple('Employee', ['name', 'id'])
 
-    The types for each field name can be retrieved by calling
-    annotationlib.get_annotations(Employee).  (The field names are also in
+    The resulting class has an extra __annotations__ attribute, giving a
+    dict that maps field names to types.  (The field names are also in
     the _fields attribute, which is part of the namedtuple API.)
     An alternative equivalent functional syntax is also accepted::
 
@@ -2428,7 +2399,7 @@ Kind: Reimport from [typing]
 Help on _SpecialForm in module typing:
 
 Optional = typing.Optional
-    Optional[X] is equivalent to X | None.
+    Optional[X] is equivalent to Union[X, None].
 ```
 
 ## Generator
@@ -2444,7 +2415,7 @@ Kind: Reimport from [typing]
 Help on _SpecialGenericAlias in module typing:
 
 Generator = typing.Generator
-    Deprecated alias to collections.abc.Generator.
+    A generic version of collections.abc.Generator.
 ```
 
 ## Any
@@ -2464,12 +2435,12 @@ class Any(builtins.object)
  |
  |  Special type indicating an unconstrained type.
  |
- |  - Any is assignable to every type.
- |  - Any assumed to have all methods and attributes.
- |  - All values are assignable to Any.
+ |  - Any is compatible with every type.
+ |  - Any assumed to have all methods.
+ |  - All values assumed to be instances of Any.
  |
  |  Note that all the above statements are true from the point of view of
- |  static type checkers. At runtime, Any cannot be used with instance
+ |  static type checkers. At runtime, Any should not be used with instance
  |  checks.
  |
  |  Static methods defined here:
@@ -2574,7 +2545,7 @@ Type = typing.Type
     And a function that takes a class argument that's a subclass of
     User and returns an instance of the corresponding class::
 
-        def new_user[U](user_class: type[U]) -> U:
+        def new_user[U](user_class: Type[U]) -> U:
             user = user_class()
             # (Here we could write the user object to a database)
             return user
@@ -2683,12 +2654,6 @@ class TypeVar(builtins.object)
  |  __default__
  |
  |  __infer_variance__
- |
- |  evaluate_bound
- |
- |  evaluate_constraints
- |
- |  evaluate_default
 ```
 
 ## Generic
@@ -2732,9 +2697,8 @@ class Generic(builtins.object)
  |      Parameterizes a generic class.
  |
  |      At least, parameterizing a generic class is the *main* thing this
- |      method does.  For example, for some generic class `Foo`, this is
- |      called when we do `Foo[int]` - there, with `cls=Foo` and
- |      `params=int`.
+ |      method does. For example, for some generic class `Foo`, this is called
+ |      when we do `Foo[int]` - there, with `cls=Foo` and `params=int`.
  |
  |      However, note that this method is also called when defining generic
  |      classes in the first place with `class Foo[T]: ...`.
@@ -2845,8 +2809,8 @@ class Enum(builtins.object)
  |  __members__
  |      Returns a mapping of member name->value.
  |
- |      This mapping lists all enum members, including aliases.  Note that
- |      this is a read-only view of the internal mapping.
+ |      This mapping lists all enum members, including aliases. Note that this
+ |      is a read-only view of the internal mapping.
 ```
 
 ## number
@@ -2943,15 +2907,14 @@ Help on function field in module dataclasses:
 
 field(
     *,
-    default=<dataclasses._MISSING_TYPE object at 0x0000021364D75010>,
-    default_factory=<dataclasses._MISSING_TYPE object at 0x0000021364D75010>,
+    default=<dataclasses._MISSING_TYPE object at 0x0000017EEBF138C0>,
+    default_factory=<dataclasses._MISSING_TYPE object at 0x0000017EEBF138C0>,
     init=True,
     repr=True,
     hash=None,
     compare=True,
     metadata=None,
-    kw_only=<dataclasses._MISSING_TYPE object at 0x0000021364D75010>,
-    doc=None
+    kw_only=<dataclasses._MISSING_TYPE object at 0x0000017EEBF138C0>
 )
     Return an object to identify dataclass fields.
 
@@ -2964,7 +2927,7 @@ field(
     comparison functions.  metadata, if specified, must be a mapping
     which is stored but not otherwise examined by dataclass.  If kw_only
     is true, the field will become a keyword-only parameter to
-    __init__().  doc is an optional docstring for this field.
+    __init__().
 
     It is an error to specify both default and default_factory.
 ```
@@ -3184,6 +3147,9 @@ class count(builtins.object)
  |  __next__(self, /)
  |      Implement next(self).
  |
+ |  __reduce__(self, /)
+ |      Return state information for pickling.
+ |
  |  __repr__(self, /)
  |      Return repr(self).
  |
@@ -3223,6 +3189,12 @@ class cycle(builtins.object)
  |
  |  __next__(self, /)
  |      Implement next(self).
+ |
+ |  __reduce__(self, /)
+ |      Return state information for pickling.
+ |
+ |  __setstate__(self, object, /)
+ |      Set state information for unpickling.
  |
  |  ----------------------------------------------------------------------
  |  Static methods defined here:
@@ -3281,6 +3253,9 @@ class repeat(builtins.object)
  |
  |  __next__(self, /)
  |      Implement next(self).
+ |
+ |  __reduce__(self, /)
+ |      Return state information for pickling.
  |
  |  __repr__(self, /)
  |      Return repr(self).
@@ -3400,6 +3375,12 @@ class islice(builtins.object)
  |  __next__(self, /)
  |      Implement next(self).
  |
+ |  __reduce__(self, /)
+ |      Return state information for pickling.
+ |
+ |  __setstate__(self, object, /)
+ |      Set state information for unpickling.
+ |
  |  ----------------------------------------------------------------------
  |  Static methods defined here:
  |
@@ -3492,12 +3473,17 @@ class chain(builtins.object)
  |  __next__(self, /)
  |      Implement next(self).
  |
+ |  __reduce__(self, /)
+ |      Return state information for pickling.
+ |
+ |  __setstate__(self, object, /)
+ |      Set state information for unpickling.
+ |
  |  ----------------------------------------------------------------------
  |  Class methods defined here:
  |
  |  __class_getitem__(object, /)
- |      chain is generic over the type of its contents.
- |      This is the union of the types of the input iterable contents.
+ |      See PEP 585
  |
  |  from_iterable(iterable, /)
  |      Alternative chain() constructor taking a single iterable argument that evaluates lazily.
@@ -4154,6 +4140,9 @@ class starmap(builtins.object)
  |  __next__(self, /)
  |      Implement next(self).
  |
+ |  __reduce__(self, /)
+ |      Return state information for pickling.
+ |
  |  ----------------------------------------------------------------------
  |  Static methods defined here:
  |
@@ -4193,12 +4182,14 @@ Info: theory: reduce + monoid = binary-function for free becomes n-arg-function
 ```hy
 Help on built-in function reduce in module _functools:
 
-reduce(function, iterable, /, initial=<unrepresentable>)
+reduce(...)
+    reduce(function, iterable[, initial], /) -> value
+
     Apply a function of two arguments cumulatively to the items of an iterable, from left to right.
 
-    This effectively reduces the iterable to a single value.  If initial is
-    present, it is placed before the items of the iterable in the
-    calculation, and serves as a default when the iterable is empty.
+    This effectively reduces the iterable to a single value.  If initial is present,
+    it is placed before the items of the iterable in the calculation, and serves as
+    a default when the iterable is empty.
 
     For example, reduce(lambda x, y: x+y, [1, 2, 3, 4, 5])
     calculates ((((1 + 2) + 3) + 4) + 5).
@@ -4417,7 +4408,7 @@ class partial(builtins.object)
  |  Class methods defined here:
  |
  |  __class_getitem__(object, /)
- |      partial is generic over the wrapped function's return type
+ |      See PEP 585
  |
  |  ----------------------------------------------------------------------
  |  Static methods defined here:

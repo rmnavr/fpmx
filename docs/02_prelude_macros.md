@@ -228,27 +228,28 @@ One possible usage might be defining interfaces (when functions are used in that
 ## `def::` — Haskellish function definition
 
 Macro `def::` defines functions with a Haskellish signature.
+Similar to `defn`, docstring is optional.
 
 Basic example:
 ```hy
 ; basic example:
 (def:: int -> int => int
-    f [a b] (+ a b))
+    f [a b] "docstring" (setv c (+ a b)) (return c))
 ; it will be expanded to:
 (defn #^ int f
-    [#^ int a #^ int b] (+ a b))
+    [#^ int a #^ int b] "docstring" (setv c (+ a b)) (return c))
 ```
 
 Zero-args function:
 ```hy
 (def:: => int
-    f [] (print "hello"))
+    f [] "docstring" (print "hello"))
 ```
 
 Using decorators:
 ```hy
 (def:: int -> int => int
-    [decorator1 decorator2] f [a b] (+ a b))
+    [decorator1 decorator2] f "docstring" [a b] (+ a b))
 ```
 
 Full annotations (relying on basic `/`, `*`, `#*` and `#**` hy symbols):

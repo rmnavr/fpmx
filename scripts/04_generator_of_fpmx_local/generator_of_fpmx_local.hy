@@ -22,7 +22,7 @@
                  re.DOTALL))
 
 ; _____________________________________________________________________________/ }}}1
-; [F] generate readme content ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
+; [F] generate readme content (has CONFIG: header of README.md) ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1
 
     (defn #^ str
         generate_readme_content

@@ -85,9 +85,10 @@
                               "tests/test_term.hy"
                             ])
 
-    (setv $DOCGEN           "scripts/01_doc_generator/doc_generator.hy")
-    (setv $FPMXLOCAL        "scripts/02_generator_of_fpmx_local/generator_of_fpmx_local.hy")
-    (setv $NSMG             "scripts/03_non_strict_monads_codegen/monads_codegen.hy")
+    (setv $NSMG             "scripts/01_non_strict_monads_codegen/monads_codegen.hy")
+    (setv $DOCGEN           "scripts/02_doc_generator/doc_generator.hy")
+    (setv $COPYTOSKILL      "scripts/03_copy_docs_to_skill/copy_docs.hy")
+    (setv $FPMXLOCAL        "scripts/04_generator_of_fpmx_local/generator_of_fpmx_local.hy")
 
 ; _____________________________________________________________________________/ }}}1
 ; run from /fpmx dir please
@@ -98,25 +99,34 @@
 
     ; STEP 1 (monad codegen, requires `wy2hy` available in cmd)
 
-        (print (colorize 7 "[Step 1/4] Generating non-strict monads code (NSMG):"))
+        (print (colorize 7 "[Script 1/4] Generating non-strict monads code (NSMG):"))
         (try (run_shell_command f"{$HYCMD} {$NSMG}")
              (print (colorize 4 "NSMG - finished"))
              (except [Exception] (print "ERROR: failed trying to run NSMG")
                                  (sys.exit 1)))
 
-    ; STEP 2 (tests)
+    ; STEP «between 1 and 2» (tests)
 
-        (print (colorize 7 "[Step 2/4] Running tests:"))
+        (print (colorize 7 "[Tests] Running tests:"))
         (lmap run_test $FPMX_TESTS) 
 
-    ; STEP 3 (docgen)
+    ; STEP 2 (docgen)
 
         (print "")
-        (print (colorize 7 "[Step 3/4] Doc generation for functions:"))
+        (print (colorize 7 "[Script 2/4] Doc generation for functions:"))
 
         (try (run_shell_command f"{$HYCMD} {$DOCGEN}")
              (print (colorize 4 "Docgen - finished"))
              (except [Exception] (print "ERROR: failed trying to run docgen")
+                                 (sys.exit 1)))
+
+    ; STEP 3 (copy docs to /skill)
+
+        (print "")
+        (print (colorize 7 "[Script 3/4] Copy docs to /skill/fpmx/docs:"))
+        (try (run_shell_command f"{$HYCMD} {$COPYTOSKILL}")
+             (print (colorize 4 "Copy /docs to /skill - finished"))
+             (except [Exception] (print "ERROR: failed trying to copy docs to /skill")
                                  (sys.exit 1)))
 
     ; STEP 4 (fpmx local)
@@ -129,7 +139,7 @@
              (except [Exception] (print "ERROR: failed trying to generate _fpmx_local")
                                  (sys.exit 1)))
 
-    ; STEP4 (adding version marker)
+    ; Adding version marker:
     ;   (print "")
     ;   (print (colorize 7 "[Step 4/4] Generating version marker file in fpmx dir (and removing previous)"))
     ;   (write_version_marker)
