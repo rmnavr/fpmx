@@ -13,6 +13,8 @@ fpmx is implemented as a two-tier system:
    It includes over 250 functions, macros and types that define the "batteries-included" fpmx functional vocabulary.
 2. **extras** — a collection of modules that contain specialized, domain-specific, or experimental FP/math features.
 
+fpmx ships with an agent skill (**skills/fpmx**) — instructions for AI coding assistants on the fpmx API.
+
 <!-- __________________________________________________________________________/ }}}1 -->
 <!-- Prelude ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
@@ -42,10 +44,10 @@ Functional wrappers for IO, regex and other everyday helpers:
 (lprint [1 2 3]) ; prints every elem of list on new line
 ```
 
-Buffed threaders (`=>` and `=>>` macros):
+Buffered threaders (`=>` and `=>>` macros):
 ```hy
                          ; ↓ get 1st elem of list  
-(setv extra_vx (=>> balls [0] (.get_vel) .x (inc))
+(setv extra_vx (=>> balls [0] (.get_vel) .x (inc)))
                          ;     ↑          ↑ attribute access
                          ;     method access 
 ```
@@ -62,11 +64,11 @@ And many more.
 
 | Link | Description |
 | ---  | ---         |
-| [Cheatsheet (full ref)](<docs/01_prelude_full_ref (autogend).md>) | **Start with this one. It will give you good overview of whole prelude**. Full doc, clickable table, has limited description of prelude macros.
+| [Cheatsheet (full ref)](<docs/01_prelude_full_ref (autogend).md>) | **Start with this one. It will give you a good overview of the whole prelude**. Full doc, clickable table, has limited description of prelude macros.
 | [fpmx macros](docs/02_prelude_macros.md)                          | Detailed description of prelude macros
 
 See also: [Dev cheatsheet (one-liners form)](<docs/03_prelude_oneliners_ref (autogend).hy>) —
-shortened doc, also lists hy/python built-ins for big picture, useful for quick reference
+shortened doc, also lists hy/python built-ins for the big picture, useful for quick reference
 
 <!-- __________________________________________________________________________/ }}}1 -->
 <!-- Extras ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
@@ -79,7 +81,7 @@ Docs:
 | ---  | ---         |
 | [utils for terminal](docs/terminal.md) | ANSI-escape-style coloring, quick plotting, etc. |
 | [strict typing](docs/strict_typing.md) | Offers some helpers for strict type checking. Requires [pydantic](https://github.com/pydantic/pydantic) |
-| [monads](docs/monads.md)               | Maybe and Result monads, WriterMaybe transformer. Have an opinionated function-first API (contrast it with "method chaining" API). Implemented in normal and strict (requiring [pydantic](https://github.com/pydantic/pydantic)) variants. |
+| [monads](docs/monads.md)               | Maybe and Result monads, WriterMaybe transformer. It has an opinionated function-first API (contrast it with a "method chaining" API). It is implemented in normal and strict (requiring [pydantic](https://github.com/pydantic/pydantic)) variants. |
 | [lenses](docs/lenses.md)               | Macros for nicer lens syntax. Uses [lenses](https://github.com/ingolemo/python-lenses) (a Haskellish library for working with deeply nested structures). |
 
 > Modules that require `pydantic` may be slower to load; this is one of the reasons for excluding them from Prelude.
@@ -174,6 +176,10 @@ Prelude:
 Extra modules:
 - they are considered experimental
 - stable API is not guaranteed
+
+LLM skill:
+- currently implemented only for `prelude` and `term` modules 
+- may be overblown a little 
 
 <!-- __________________________________________________________________________/ }}}1 -->
 <!-- Installation ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->

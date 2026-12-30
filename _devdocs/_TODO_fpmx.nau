@@ -65,3 +65,6 @@
 
 	- to_radians/to_degrees
 	- mean/avrg
+
+	skill:
+		- add monads, strict_typing and lenses to skill (and to scripts/03_copy_docs_to_skill)
