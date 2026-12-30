@@ -62,10 +62,10 @@ And many more.
 
 | Link | Description |
 | ---  | ---         |
-| [Cheatsheet (table form)](docs/00_prelude_cheatsheet_table_view.md) | **Start with this one. It will give you good overview of whole prelude**. Full doc, clickable table, has limited description of prelude macros.
-| [fpmx macros](docs/02_prelude_macros.md)                            | Detailed description of prelude macros
+| [Cheatsheet (full ref)](<docs/01_prelude_full_ref (autogend).md>) | **Start with this one. It will give you good overview of whole prelude**. Full doc, clickable table, has limited description of prelude macros.
+| [fpmx macros](docs/02_prelude_macros.md)                          | Detailed description of prelude macros
 
-See also: [Dev cheatsheet (one-liners form)](docs/01_prelude_cheatsheet_list_view.hy) —
+See also: [Dev cheatsheet (one-liners form)](<docs/03_prelude_oneliners_ref (autogend).hy>) —
 shortened doc, also lists hy/python built-ins for big picture, useful for quick reference
 
 <!-- __________________________________________________________________________/ }}}1 -->

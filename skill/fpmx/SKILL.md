@@ -51,29 +51,29 @@ When you encounter obvious bug or severe inconsistency in fpmx — notify the us
 User is the author of fpmx lib and needs to know such things so he will fix them.
 
 <!-- __________________________________________________________________________/ }}}1 -->
-<!-- docs ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
+<!-- References ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\ {{{1 -->
 
-# Docs
+# References
 
 Read on demand:
 
 Prelude:
-1. `docs/01_prelude_cheatsheet_list_view.hy`:
+1. `references/03_prelude_oneliners_ref (autogend).hy`:
    - start here
    - every prelude name (func/macro/type) with signature and short one-liner description
    - has poor description for macros
-2. `docs/02_prelude_macros.md`:
+2. `references/02_prelude_macros.md`:
    - lists `hyrule` macros that prelude reimports
    - fpmx-native macros with expansions and examples
    - read before writing macros
-3. `docs/00_prelude_cheatsheet_table_view.md`
+3. `references/01_prelude_full_ref (autogend).md`
    - full-detail per item
    - has help output for each prelude object
-   - use when `docs/01_prelude_cheatsheet_list_view.hy` is not enough
+   - use when `references/03_prelude_oneliners_ref (autogend).hy` is not enough
    - large, so don't read it end-to-end
 
 Extras:
-- `docs/terminal.md` — the `term` module, most important are `clrz` and `dotPlot` functions
+- `references/terminal.md` — the `term` module, most important are `clrz` and `dotPlot` functions
 - other extra modules are not implemented in the skill
 
 <!-- __________________________________________________________________________/ }}}1 -->

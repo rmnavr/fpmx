@@ -25,7 +25,7 @@ store:
   "_devdocs\_TODO_fpmx.nau"    t
   "setup.py"                   t
   "CHANGELOG.md"               t
-  "docs\01_prelude_cheatsheet_list_view.hy" t
+  "docs\03_prelude_oneliners_ref (autogend).hy" t
   "_etc"                       t o
   "docs\02_prelude_macros.md"  t
   "src\fpmx\prelude\funcs.hy"  t

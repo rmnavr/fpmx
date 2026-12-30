@@ -8,13 +8,14 @@
     ; =================================
 
     ; dirs are relative to the /fpmx proj dir 
-    (setv $DOC_NAMES [ "00_prelude_cheatsheet_table_view.md"
-                       "01_prelude_cheatsheet_list_view.hy"
+    (setv $DOC_NAMES [ "01_prelude_full_ref (autogend).md"
                        "02_prelude_macros.md"
+                       "03_prelude_oneliners_ref (autogend).hy"
                        "terminal.md"
+
                     ])
     (setv $SRC_DIR  (pathlib.Path "docs"))
-    (setv $DEST_DIR (pathlib.Path "skill/fpmx/docs"))
+    (setv $DEST_DIR (pathlib.Path "skill/fpmx/references"))
 
     ; =================================
 

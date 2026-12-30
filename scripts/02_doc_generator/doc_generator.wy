@@ -753,8 +753,8 @@
 
     setv $SOURCE1           "src/fpmx/prelude/funcs.hy"
     setv $SOURCE2           "src/fpmx/prelude/__init__macros.hy"
-    setv $TARGET_HY_FILE    "docs/01_prelude_cheatsheet_list_view.hy"
-    setv $TARGET_MD_FILE    "docs/00_prelude_cheatsheet_table_view.md"
+    setv $TARGET_MD_FILE    "docs/01_prelude_full_ref (autogend).md"
+    setv $TARGET_HY_FILE    "docs/03_prelude_oneliners_ref (autogend).hy"
 
     setv _code_funcs  : read_file $SOURCE1
     setv _code_macros : read_file $SOURCE2
